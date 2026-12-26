@@ -10,6 +10,8 @@ The theme is read from `..\lenta-cs-design-tokens\dist\vuetify-theme.js`, so tha
 |---|---|---|
 | `vuetify-tokens.config.ts` | Theme source for the extractor, found automatically in the project root: blueprint `md3` plus both themes imported from the design tokens | Yes |
 | `tools/extractor/` | The tool that turns compiled Vuetify CSS into JSON. `README.md` there lists its options, `CLAUDE.md` explains the parser | Yes, when the tool needs a fix |
+| `tools/reference/` | Renders real Vuetify components and compares them with Figma. See its `README.md` | Yes |
+| `generated/reference/` | Output of `tools/reference`. Not committed | No |
 | `generated/style-tokens/` | Output: one JSON per component plus `_theme.json`. `pnpm extract` deletes and rebuilds it. Not committed | No |
 | `docs/figma-vuetify-mapping/` | Notes on mapping the Figma kit to Vuetify. No script reads them | Yes |
 

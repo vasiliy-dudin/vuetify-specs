@@ -1,0 +1,29 @@
+/** Returns a stable text key for a set of axis values. */
+export function caseKey (axes) {
+  return Object.keys(axes).sort().map(name => `${name}=${axes[name]}`).join(', ')
+}
+
+function combinations (matrix) {
+  return Object.entries(matrix).reduce(
+    (sets, [name, values]) => sets.flatMap(set => values.map(value => ({ ...set, [name]: value }))),
+    [{}],
+  )
+}
+
+/** Returns every case of the scenario, without duplicates, with defaults filled in. */
+export function expandCases (scenario) {
+  const cases = new Map()
+  for (const matrix of scenario.matrices) {
+    for (const combination of combinations(matrix)) {
+      const axes = { ...scenario.defaults, ...combination }
+      cases.set(caseKey(axes), axes)
+    }
+  }
+  return [...cases].map(([key, axes]) => ({ key, axes }))
+}
+
+/** Returns the Vue props of a case: its axes plus what its state adds. */
+export function caseProps (scenario, axes) {
+  const { state, ...props } = axes
+  return { ...props, ...scenario.states[state].props }
+}
