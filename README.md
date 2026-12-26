@@ -6,8 +6,7 @@ Vuetify component styles for the Lenta OSA Figma kit, taken from the npm package
 
 | Path | Role | Edit by hand |
 |---|---|---|
-| `vuetify-tokens.config.ts` | Theme source for the extractor: blueprint `md3` plus the admin theme. Found automatically in the project root | Yes |
-| `src/lenta-theme.ts` | Copy of both themes from `omni-support-admin-frontend\vue3-app\plugins\vuetify.ts` | Only by copying them again |
+| `vuetify-tokens.config.ts` | Theme source for the extractor, found automatically in the project root: blueprint `md3` plus a copy of both themes from `omni-support-admin-frontend\vue3-app\plugins\vuetify.ts` | Blueprint yes; themes only by copying them again |
 | `tools/extractor/` | The tool that turns compiled Vuetify CSS into JSON. `README.md` there lists its options, `CLAUDE.md` explains the parser | Yes, when the tool needs a fix |
 | `generated/style-tokens/` | Output: one JSON per component plus `_theme.json`. `pnpm extract` deletes and rebuilds it. Not committed | No |
 | `docs/figma-vuetify-mapping/` | Notes on mapping the Figma kit to Vuetify. No script reads them | Yes |

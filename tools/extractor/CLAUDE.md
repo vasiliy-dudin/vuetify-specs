@@ -88,7 +88,7 @@ That fallback is now rare — a theme source is normally discovered automaticall
 
 This started as a script embedded in the Vuetify monorepo (`scripts/style-tokens/`), with paths hard-coded relative to that repo (`../../packages/vuetify`). It was extracted into this standalone package so it can be version-pinned and reused across projects without manual copy-pasting on every update (consumed as a git dependency pinned to a tag, e.g. `"vuetify-tokens-extractor": "github:<you>/vuetify-tokens-extractor#v0.2.0"`).
 
-On 2026-12-26 it moved again, into `tools/extractor/` of `vuetify-specs`, because that project had become its only consumer. `postcss` and `jiti` are now dependencies of `vuetify-specs`, and the history before the move stays in the GitHub repository. The decisions below still hold: the tool's own code keeps no project-specific knowledge, and the Lenta theme stays in `vuetify-specs` (`vuetify-tokens.config.ts` and `src/lenta-theme.ts`).
+On 2026-12-26 it moved again, into `tools/extractor/` of `vuetify-specs`, because that project had become its only consumer. `postcss` and `jiti` are now dependencies of `vuetify-specs`, and the history before the move stays in the GitHub repository. The decisions below still hold: the tool's own code keeps no project-specific knowledge, and the Lenta theme stays in `vuetify-tokens.config.ts` of `vuetify-specs`.
 
 Extracting it required removing every monorepo-specific assumption:
 
