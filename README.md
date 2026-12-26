@@ -2,14 +2,15 @@
 
 Vuetify component styles for the Lenta OSA Figma kit, taken from the npm package `vuetify` with the `md3` blueprint and the admin theme. No Vuetify source checkout is needed.
 
-## Files
+## Structure
 
-| Path | What it is |
-|---|---|
-| `lenta-theme.ts` | Copy of both themes from `omni-support-admin-frontend\vue3-app\plugins\vuetify.ts`. Do not edit values here by hand |
-| `vuetify-tokens.config.ts` | Theme source for the extractor: blueprint `md3` plus `lenta-theme.ts` |
-| `style-tokens/` | Output: one JSON per component plus `_theme.json`. Generated, do not edit |
-| `figma-vuetify-mapping/` | Notes on mapping the Figma kit to Vuetify |
+| Path | Role | Edit by hand |
+|---|---|---|
+| `vuetify-tokens.config.ts` | Theme source for the extractor: blueprint `md3` plus the admin theme. Found automatically in the project root | Yes |
+| `src/lenta-theme.ts` | Copy of both themes from `omni-support-admin-frontend\vue3-app\plugins\vuetify.ts` | Only by copying them again |
+| `tools/extractor/` | The tool that turns compiled Vuetify CSS into JSON. `README.md` there lists its options, `CLAUDE.md` explains the parser | Yes, when the tool needs a fix |
+| `generated/style-tokens/` | Output: one JSON per component plus `_theme.json`. `pnpm extract` deletes and rebuilds it. Not committed | No |
+| `docs/figma-vuetify-mapping/` | Notes on mapping the Figma kit to Vuetify. No script reads them | Yes |
 
 ## Regenerate
 
@@ -18,13 +19,22 @@ pnpm install
 pnpm extract
 ```
 
-Run it after the admin theme or the Vuetify version changes. Check in `style-tokens\_theme.json` that `vuetifyVersion` is the expected version and that light `primary` equals the admin theme.
+Run it after the admin theme or the Vuetify version changes. Check in `generated\style-tokens\_theme.json` that `vuetifyVersion` is the expected version and that light `primary` equals the admin theme.
+
+`generated` is not committed (see `.gitignore`). After cloning, run `pnpm install` and `pnpm extract` to get it.
+
+To extract only some components, pass `--out` too; without it the tool writes to `style-tokens` in the project root:
+
+```powershell
+node tools/extractor/extract-style-tokens.mjs VBtn VChip --out generated/style-tokens
+```
 
 ## Update Vuetify
 
 1. `npm view vuetify version` shows the latest release.
-2. Set that version in `package.json` (exact, without `^`), then run `pnpm install` and `pnpm extract`.
-3. The extractor does not delete files of removed components: their `$meta.vuetifyVersion` stays at the old version. Copy `style-tokens` elsewhere before extracting if the two versions need to be compared.
+2. Copy `generated\style-tokens` to `generated\style-tokens-<old version>`. `pnpm extract` deletes only `style-tokens`, so the copy survives.
+3. Set the new version in `package.json` (exact, without `^`), then run `pnpm install` and `pnpm extract`.
+4. Compare the two folders. Files that exist only in the copy belong to components that no longer exist.
 
 ## Other sources in the installed package
 

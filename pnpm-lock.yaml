@@ -8,15 +8,18 @@ importers:
 
   .:
     devDependencies:
+      jiti:
+        specifier: ^2.7.0
+        version: 2.7.0
+      postcss:
+        specifier: ^8.5.35
+        version: 8.5.35
       vue:
         specifier: ^3.5.0
         version: 3.5.48
       vuetify:
         specifier: 4.4.2
         version: 4.4.2(vue@3.5.48)
-      vuetify-tokens-extractor:
-        specifier: github:vasiliy-dudin/vuetify-tokens-extractor
-        version: https://codeload.github.com/vasiliy-dudin/vuetify-tokens-extractor/tar.gz/49532231d0a1edfd48c5c17893c865e1c8dca3e5(vuetify@4.4.2(vue@3.5.48))
 
 packages:
 
@@ -144,14 +147,6 @@ packages:
       typescript:
         optional: true
 
-  vuetify-tokens-extractor@https://codeload.github.com/vasiliy-dudin/vuetify-tokens-extractor/tar.gz/49532231d0a1edfd48c5c17893c865e1c8dca3e5:
-    resolution: {gitHosted: true, integrity: sha512-lV0jNkOo14dLE4gqrsXMx/Mmy18KB2Y1iykEH93i4t0O+iTW6zUmZjO40l66X08+JVNX2TZHS97pXbaGYmmFQQ==, tarball: https://codeload.github.com/vasiliy-dudin/vuetify-tokens-extractor/tar.gz/49532231d0a1edfd48c5c17893c865e1c8dca3e5}
-    version: 0.3.0
-    engines: {node: '>=18.17'}
-    hasBin: true
-    peerDependencies:
-      vuetify: '>=3.0.0'
-
   vuetify@4.4.2:
     resolution: {integrity: sha512-ig9LyTQHs+vFc9uRgd3bYh5ZF0AWU2qb1Po7eqGDtb2CxdFMcMM9wRM+84f5fFUeShOYgCrmjtTdXuaDaIWByA==}
     peerDependencies:
@@ -273,12 +268,6 @@ snapshots:
       '@vue/runtime-dom': 3.5.48
       '@vue/server-renderer': 3.5.48
       '@vue/shared': 3.5.48
-
-  vuetify-tokens-extractor@https://codeload.github.com/vasiliy-dudin/vuetify-tokens-extractor/tar.gz/49532231d0a1edfd48c5c17893c865e1c8dca3e5(vuetify@4.4.2(vue@3.5.48)):
-    dependencies:
-      jiti: 2.7.0
-      postcss: 8.5.35
-      vuetify: 4.4.2(vue@3.5.48)
 
   vuetify@4.4.2(vue@3.5.48):
     dependencies:

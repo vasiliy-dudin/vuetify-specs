@@ -3,12 +3,17 @@
   "private": true,
   "type": "module",
   "description": "Vuetify component styles and props for the Lenta OSA Figma kit: md3 blueprint plus the admin theme.",
+  "engines": {
+    "node": ">=18.17"
+  },
   "scripts": {
-    "extract": "vuetify-tokens-extractor --all"
+    "clean": "node -e \"require('node:fs').rmSync('generated/style-tokens', { recursive: true, force: true })\"",
+    "extract": "pnpm clean && node tools/extractor/extract-style-tokens.mjs --all --out generated/style-tokens"
   },
   "devDependencies": {
+    "jiti": "^2.7.0",
+    "postcss": "^8.5.35",
     "vue": "^3.5.0",
-    "vuetify": "4.4.2",
-    "vuetify-tokens-extractor": "github:vasiliy-dudin/vuetify-tokens-extractor"
+    "vuetify": "4.4.2"
   }
 }

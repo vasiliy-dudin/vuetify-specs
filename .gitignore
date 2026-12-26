@@ -1,1 +1,3 @@
 /node_modules
+# Rebuilt by pnpm extract
+/generated

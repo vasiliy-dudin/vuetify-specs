@@ -1,4 +1,4 @@
-import { lentaThemes } from './lenta-theme'
+import { lentaThemes } from './src/lenta-theme'
 
 export default {
   blueprint: 'md3',
