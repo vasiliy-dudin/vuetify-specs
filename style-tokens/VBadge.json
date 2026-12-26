@@ -1,0 +1,88 @@
+{
+  "$meta": {
+    "component": "VBadge",
+    "classBase": "v-badge",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "line-height": "1"
+  },
+  "element:badge child:v-icon": {
+    "--v-icon-size-multiplier": "1",
+    "color": "inherit",
+    "margin": "0 -2px"
+  },
+  "element:badge": {
+    "font-family": {
+      "value": "Roboto, sans-serif",
+      "var": "var(--v-font-body, \"Roboto\", sans-serif)"
+    },
+    "background": {
+      "value": "rgb(66,66,66)",
+      "var": "rgb(var(--v-theme-surface-variant))"
+    },
+    "min-width": "20px",
+    "height": "1.25rem",
+    "color": {
+      "value": "color-mix(in srgb, rgb(238,238,238) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface-variant)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    },
+    "border-radius": "10px",
+    "padding": "4px 6px",
+    "font-size": ".75rem",
+    "font-weight": "500"
+  },
+  "has:.v-icon element:badge": {
+    "padding": "4px 6px"
+  },
+  "modifier:bordered element:badge pseudo:after": {
+    "border-radius": "inherit",
+    "color": {
+      "value": "rgb(240,241,243)",
+      "var": "rgb(var(--v-theme-background))"
+    },
+    "border-style": "solid",
+    "border-width": "2px"
+  },
+  "modifier:dot element:badge": {
+    "border-radius": "50%",
+    "width": "9px",
+    "min-width": "0",
+    "height": "9px",
+    "padding": "0"
+  },
+  "modifier:dot element:badge pseudo:after": {
+    "border-width": "1.5px"
+  },
+  "element:badge child:img": {
+    "width": "100%",
+    "height": "100%"
+  },
+  "element:badge child:v-img": {
+    "width": "100%",
+    "height": "100%"
+  },
+  "modifier:inline element:wrapper": {
+    "margin": "0 4px"
+  },
+  "usedInContexts": [
+    "v-date-picker-month",
+    "v-list-item",
+    "v-navigation-btn"
+  ],
+  "figmaVariableCandidates": [
+    "--v-font-body",
+    "--v-high-emphasis-opacity",
+    "--v-medium-emphasis-opacity",
+    "--v-theme-background",
+    "--v-theme-on-surface-variant",
+    "--v-theme-surface-variant"
+  ],
+  "propDefaults": null
+}

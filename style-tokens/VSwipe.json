@@ -1,0 +1,65 @@
+{
+  "$meta": {
+    "component": "VSwipe",
+    "classBase": "v-swipe",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "modifier:rounded": {
+    "border-radius": "4px"
+  },
+  "element:start": {
+    "border-radius": "inherit"
+  },
+  "element:end": {
+    "border-radius": "inherit"
+  },
+  "attr:[data-v-dragging] element:content": {
+    "box-shadow": "none"
+  },
+  "attr:[data-v-dragging] element:content child:*": {
+    "box-shadow": {
+      "value": "0px 4px 4px 0px rgba(0, 0, 0, 0.3),0px 8px 12px 6px rgba(0, 0, 0, 0.15)",
+      "var": "0px 4px 4px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 8px 12px 6px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 10%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 10%, transparent)"
+    }
+  },
+  "element:action": {
+    "--v-swipe-action-origin": "36px",
+    "background": {
+      "value": "rgba(66,66,66, .12)",
+      "var": "rgba(var(--v-theme-surface-variant), .12)"
+    },
+    "color": {
+      "value": "rgba(52,50,49, 0.6)",
+      "var": "rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity))"
+    },
+    "width": "100%",
+    "padding-inline": "24px"
+  },
+  "element:action-fill": {
+    "opacity": "1",
+    "padding-inline": "inherit"
+  },
+  "usedInContexts": [
+    "v-list"
+  ],
+  "figmaVariableCandidates": [
+    "--v-elevation-overlay-color",
+    "--v-medium-emphasis-opacity",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity",
+    "--v-theme-on-surface",
+    "--v-theme-surface-variant"
+  ],
+  "propDefaults": null
+}

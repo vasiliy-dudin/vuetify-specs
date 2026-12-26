@@ -1,0 +1,20 @@
+{
+  "$meta": {
+    "component": "VTreeviewGroup",
+    "classBase": "v-treeview-group",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "combined:v-list-group child:v-treeview-item__level": {
+    "width": "0"
+  },
+  "combined:v-list-group child:v-list-group__items/v-list-item": {
+    "padding-inline-start": "calc(var(--indent-padding))"
+  },
+  "propDefaults": null
+}

@@ -1,0 +1,35 @@
+{
+  "$meta": {
+    "component": "VCardItem",
+    "classBase": "v-card-item",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "padding": ".625rem 1rem"
+  },
+  "child:v-card-text": {
+    "padding-top": "0"
+  },
+  "child:v-card-title": {
+    "padding": "0"
+  },
+  "child:v-card-subtitle": {
+    "padding": "0 0 .25rem"
+  },
+  "element:prepend": {
+    "padding-inline-end": ".5rem"
+  },
+  "element:append": {
+    "padding-inline-start": ".5rem"
+  },
+  "usedInContexts": [
+    "v-dialog"
+  ],
+  "propDefaults": null
+}

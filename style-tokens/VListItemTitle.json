@@ -1,0 +1,25 @@
+{
+  "$meta": {
+    "component": "VListItemTitle",
+    "classBase": "v-list-item-title",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "letter-spacing": ".03125em",
+    "text-transform": "none",
+    "padding": "0",
+    "font-size": "1rem",
+    "font-weight": "400",
+    "line-height": "1.5"
+  },
+  "usedInContexts": [
+    "v-list-item"
+  ],
+  "propDefaults": null
+}

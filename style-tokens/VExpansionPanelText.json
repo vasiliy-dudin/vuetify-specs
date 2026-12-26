@@ -1,0 +1,21 @@
+{
+  "$meta": {
+    "component": "VExpansionPanelText",
+    "classBase": "v-expansion-panel-text",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "element:wrapper": {
+    "max-width": "100%",
+    "padding": "8px 24px 16px"
+  },
+  "usedInContexts": [
+    "v-stepper-vertical-item"
+  ],
+  "propDefaults": null
+}

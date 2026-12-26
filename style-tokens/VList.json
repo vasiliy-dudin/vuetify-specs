@@ -1,0 +1,204 @@
+{
+  "$meta": {
+    "component": "VList",
+    "classBase": "v-list",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "border-color": {
+      "value": "rgba(0, 0, 0, 0.12)",
+      "var": "rgba(var(--v-border-color), var(--v-border-opacity))"
+    },
+    "border-style": "solid",
+    "border-width": "0",
+    "outline": "none",
+    "padding": "8px 0",
+    "box-shadow": {
+      "value": "0px 0px 0px 0px rgba(0, 0, 0, 0.3),0px 0px 0px 0px rgba(0, 0, 0, 0.15)",
+      "var": "0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 0%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent)"
+    },
+    "background": {
+      "value": "rgba(251,249,249)",
+      "var": "rgba(var(--v-theme-surface))"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    },
+    "border-radius": "0"
+  },
+  "child:v-swipe/v-swipe__content/*": {
+    "box-shadow": "none"
+  },
+  "density:default child:v-list-subheader": {
+    "min-height": "40px",
+    "padding-inline-start": "calc(16px + var(--indent-padding))"
+  },
+  "density:comfortable child:v-list-subheader": {
+    "min-height": "36px",
+    "padding-inline-start": "calc(16px + var(--indent-padding))"
+  },
+  "density:compact child:v-list-subheader": {
+    "min-height": "32px",
+    "padding-inline-start": "calc(16px + var(--indent-padding))"
+  },
+  "modifier:border": {
+    "box-shadow": "none",
+    "border-width": "thin"
+  },
+  "modifier:nav": {
+    "padding-inline": "8px"
+  },
+  "modifier:nav child:v-list-item:not(:first-child)": {
+    "margin-top": "4px"
+  },
+  "modifier:nav child:v-list-group:not(:first-child)/v-list-item": {
+    "margin-top": "4px"
+  },
+  "modifier:nav child:v-list-group__items/v-list-item": {
+    "margin-top": "4px"
+  },
+  "modifier:nav child:v-list-group__items/v-list-group": {
+    "margin-top": "4px"
+  },
+  "modifier:nav child:v-list-subheader": {
+    "font-size": ".75rem"
+  },
+  "modifier:segmented": {
+    "background": "none",
+    "padding-block": "0"
+  },
+  "modifier:segmented child:v-list-item:not(:first-child)": {
+    "margin-top": "2px"
+  },
+  "modifier:segmented child:v-list-group:not(:first-child)/v-list-item": {
+    "margin-top": "2px"
+  },
+  "modifier:segmented child:v-list-group__items/v-list-item": {
+    "margin-top": "2px"
+  },
+  "modifier:segmented child:v-list-group__items/v-list-group": {
+    "margin-top": "2px"
+  },
+  "modifier:segmented child:*:not(.v-list-item,.v-list-group)/v-list-item": {
+    "margin-top": "0",
+    "--v-list-segmented-top-radius": "16px"
+  },
+  "modifier:segmented child:*:not(.v-list-item,.v-list-group)/v-list-group/v-list-item": {
+    "margin-top": "0",
+    "--v-list-segmented-top-radius": "16px"
+  },
+  "modifier:segmented child:v-list-item": {
+    "--v-list-segmented-top-radius": "4px",
+    "--v-list-segmented-bottom-radius": "4px",
+    "border-radius": "4px 4px 4px 4px"
+  },
+  "modifier:segmented child:v-list-item pseudo:after": {
+    "border-radius": "inherit"
+  },
+  "modifier:segmented child:v-list-item--variant-text": {
+    "background": {
+      "value": "rgb(251,249,249)",
+      "var": "rgb(var(--v-theme-surface))"
+    }
+  },
+  "modifier:segmented child:v-list-item--nav": {
+    "padding-inline": "16px"
+  },
+  "modifier:segmented child:v-list-item:first-child": {
+    "--v-list-segmented-top-radius": "16px"
+  },
+  "modifier:segmented child:v-list-group:first-child/v-list-item": {
+    "--v-list-segmented-top-radius": "16px"
+  },
+  "modifier:segmented child:v-list-item:is(:last-child,:has(+:not(.v-list-item,.v-list-group)))": {
+    "--v-list-segmented-bottom-radius": "16px"
+  },
+  "modifier:segmented child:v-list-group": {
+    "--v-list-segmented-group-end-radius": "4px"
+  },
+  "modifier:segmented child:v-list-group:is(:last-child,:has(+:not(.v-list-item,.v-list-group)))": {
+    "--v-list-segmented-group-end-radius": "16px"
+  },
+  "modifier:segmented child:v-list-group__items/v-list-group:last-child": {
+    "--v-list-segmented-group-end-radius": "inherit"
+  },
+  "modifier:segmented child:v-list-group:not(.v-list-group--open)/v-list-item": {
+    "--v-list-segmented-bottom-radius": "var(--v-list-segmented-group-end-radius)"
+  },
+  "modifier:segmented child:v-list-group--open/v-list-group__items/v-list-item:last-child": {
+    "--v-list-segmented-bottom-radius": "var(--v-list-segmented-group-end-radius)"
+  },
+  "modifier:segmented child:v-list-item:is(:focus-visible,.v-list-item--link:active,.v-list-item--active)": {
+    "border-radius": "16px"
+  },
+  "modifier:segmented child:v-swipe": {
+    "--v-swipe-overlap": "16px",
+    "--v-swipe-top-radius": "4px",
+    "--v-swipe-bottom-radius": "4px",
+    "border-radius": "4px 4px 4px 4px"
+  },
+  "modifier:segmented child:v-swipe:not(:first-child)": {
+    "margin-top": "2px"
+  },
+  "modifier:segmented child:v-swipe/v-swipe__content/v-list-item": {
+    "--v-list-segmented-top-radius": "var(--v-swipe-top-radius)",
+    "--v-list-segmented-bottom-radius": "var(--v-swipe-bottom-radius)"
+  },
+  "modifier:segmented child:v-swipe:first-child": {
+    "--v-swipe-top-radius": "16px"
+  },
+  "modifier:segmented child:*:not(.v-swipe,.v-list-item,.v-list-group)/v-swipe": {
+    "--v-swipe-top-radius": "16px"
+  },
+  "modifier:segmented child:v-swipe:is(:last-child,:has(+:not(.v-swipe,.v-list-item,.v-list-group)))": {
+    "--v-swipe-bottom-radius": "16px"
+  },
+  "modifier:segmented child:v-swipe--dismissed:not(:first-child)": {
+    "margin-top": "0"
+  },
+  "modifier:segmented child:v-swipe--dismissed:first-child:has(+.v-swipe,+.v-list-item,+.v-list-group)": {
+    "margin-bottom": "-2px"
+  },
+  "modifier:segmented child:v-swipe--dragging": {
+    "--v-swipe-top-radius": "16px",
+    "--v-swipe-bottom-radius": "16px"
+  },
+  "modifier:rounded": {
+    "border-radius": "4px"
+  },
+  "modifier:subheader": {
+    "padding-top": "0"
+  },
+  "modifier:segmented state:hover child:v-list-item--link": {
+    "border-radius": "12px"
+  },
+  "usedInContexts": [
+    "v-menu",
+    "v-navigation-drawer"
+  ],
+  "figmaVariableCandidates": [
+    "--v-border-color",
+    "--v-border-opacity",
+    "--v-elevation-overlay-color",
+    "--v-high-emphasis-opacity",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity",
+    "--v-theme-on-surface",
+    "--v-theme-surface"
+  ],
+  "propDefaults": {
+    "prependGap": 16
+  }
+}

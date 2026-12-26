@@ -1,0 +1,33 @@
+{
+  "$meta": {
+    "component": "VBreadcrumbs",
+    "classBase": "v-breadcrumbs",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "padding": "16px 12px",
+    "line-height": "1.5"
+  },
+  "density:default": {
+    "padding-top": "16px",
+    "padding-bottom": "16px"
+  },
+  "density:comfortable": {
+    "padding-top": "12px",
+    "padding-bottom": "12px"
+  },
+  "density:compact": {
+    "padding-top": "8px",
+    "padding-bottom": "8px"
+  },
+  "modifier:rounded": {
+    "border-radius": "4px"
+  },
+  "propDefaults": null
+}

@@ -1,0 +1,46 @@
+{
+  "$meta": {
+    "component": "VBottomSheet",
+    "classBase": "v-bottom-sheet",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "modifier:inset": {
+    "max-width": "none"
+  },
+  "combined:v-overlay element:content": {
+    "margin-inline": "auto",
+    "width": "100%",
+    "max-width": "100%",
+    "box-shadow": {
+      "value": "0px 2px 3px 0px rgba(0, 0, 0, 0.3),0px 6px 10px 4px rgba(0, 0, 0, 0.15)",
+      "var": "0px 2px 3px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 6px 10px 4px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 8%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 8%, transparent)"
+    },
+    "border-radius": "0",
+    "margin-bottom": "0"
+  },
+  "combined:v-overlay element:content child:v-card": {
+    "border-radius": "0"
+  },
+  "combined:v-overlay element:content child:v-sheet": {
+    "border-radius": "0"
+  },
+  "figmaVariableCandidates": [
+    "--v-elevation-overlay-color",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity"
+  ],
+  "propDefaults": {
+    "contentClass": "rounded-t-xl overflow-hidden"
+  }
+}

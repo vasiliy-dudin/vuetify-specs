@@ -1,0 +1,23 @@
+{
+  "$meta": {
+    "component": "VRadioGroup",
+    "classBase": "v-radio-group",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "child:v-input__control/v-label": {
+    "margin-inline-start": "16px"
+  },
+  "child:v-input__control/v-label/v-selection-control-group": {
+    "margin-top": "8px",
+    "padding-inline-start": "6px"
+  },
+  "propDefaults": {
+    "indentDetails": true
+  }
+}

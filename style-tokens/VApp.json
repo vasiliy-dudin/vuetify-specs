@@ -1,0 +1,33 @@
+{
+  "$meta": {
+    "component": "VApp",
+    "classBase": "v-application",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "background": {
+      "value": "rgb(240,241,243)",
+      "var": "rgb(var(--v-theme-background))"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(27,28,29) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-background)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    }
+  },
+  "element:wrap": {
+    "max-width": "100%",
+    "min-height": "100dvh"
+  },
+  "figmaVariableCandidates": [
+    "--v-high-emphasis-opacity",
+    "--v-theme-background",
+    "--v-theme-on-background"
+  ],
+  "propDefaults": null
+}

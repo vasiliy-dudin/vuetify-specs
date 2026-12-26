@@ -1,0 +1,71 @@
+{
+  "$meta": {
+    "component": "VOtpGroup",
+    "classBase": "v-otp-group",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "modifier:merged": {
+    "border-radius": "inherit",
+    "gap": "0",
+    "height": "100%",
+    "box-shadow": {
+      "value": "0px 1px 2px 0px rgba(0, 0, 0, 0.3),0px 1px 3px 1px rgba(0, 0, 0, 0.15)",
+      "var": "0px 1px 2px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 1px 3px 1px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 2%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 2%, transparent)"
+    }
+  },
+  "modifier:merged child:v-field": {
+    "box-shadow": "none",
+    "border-radius": "0"
+  },
+  "modifier:merged child:v-field/v-field__outline__start": {
+    "border-radius": "0"
+  },
+  "modifier:merged child:v-field/v-field__outline__end": {
+    "border-radius": "0"
+  },
+  "modifier:merged child:v-field:not(:first-child)": {
+    "margin-inline-start": "-1px"
+  },
+  "modifier:merged child:v-field:not(:first-child)/v-field__outline__start": {
+    "border-inline-start-width": "0"
+  },
+  "modifier:merged child:v-field.v-field--focused/v-field__outline__start": {
+    "border-inline-start-width": "var(--v-field-border-width)"
+  },
+  "modifier:merged child:v-field:first-child": {
+    "border-start-start-radius": "inherit",
+    "border-end-start-radius": "inherit"
+  },
+  "modifier:merged child:v-field:first-child/v-field__outline__start": {
+    "border-start-start-radius": "inherit",
+    "border-end-start-radius": "inherit"
+  },
+  "modifier:merged child:v-field:last-child": {
+    "border-start-end-radius": "inherit",
+    "border-end-end-radius": "inherit"
+  },
+  "modifier:merged child:v-field:last-child/v-field__outline__end": {
+    "border-start-end-radius": "inherit",
+    "border-end-end-radius": "inherit"
+  },
+  "modifier:merged state:hover child:v-field/v-field__outline__start": {
+    "border-inline-start-width": "var(--v-field-border-width)"
+  },
+  "figmaVariableCandidates": [
+    "--v-elevation-overlay-color",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity"
+  ],
+  "propDefaults": null
+}

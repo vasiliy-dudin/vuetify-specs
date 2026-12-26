@@ -1,0 +1,24 @@
+{
+  "$meta": {
+    "component": "VSplitBtn",
+    "classBase": "v-split-btn",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "--v-split-btn-toggle-direction": "-1"
+  },
+  "element:toggle": {
+    "min-width": "0",
+    "padding-inline": {
+      "value": "8px",
+      "var": "var(--v-split-btn-toggle-padding-inline, 8px)"
+    }
+  },
+  "propDefaults": null
+}

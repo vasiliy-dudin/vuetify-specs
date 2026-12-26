@@ -1,0 +1,26 @@
+{
+  "$meta": {
+    "component": "VPickerTitle",
+    "classBase": "v-picker-title",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "text-transform": "uppercase",
+    "padding-inline": "24px 12px",
+    "letter-spacing": ".166667em",
+    "padding-top": "16px",
+    "padding-bottom": "16px",
+    "font-size": ".75rem",
+    "font-weight": "400"
+  },
+  "usedInContexts": [
+    "v-date-range-picker"
+  ],
+  "propDefaults": null
+}

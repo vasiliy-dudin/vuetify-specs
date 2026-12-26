@@ -1,0 +1,76 @@
+{
+  "$meta": {
+    "component": "VPie",
+    "classBase": "v-pie",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "--v-pie-size": "250px"
+  },
+  "child:v-chip.v-chip--density-comfortable/v-avatar--start": {
+    "margin-inline-start": "-6px"
+  },
+  "child:v-chip.v-chip--density-default/v-avatar--start": {
+    "margin-inline-start": "-4px"
+  },
+  "element:title": {
+    "padding-bottom": "12px"
+  },
+  "element:content": {
+    "width": "var(--v-pie-size)",
+    "height": "var(--v-pie-size)",
+    "background": "none"
+  },
+  "element:segments": {
+    "border-radius": "50%"
+  },
+  "element:content-underlay": {
+    "border-radius": "50%"
+  },
+  "element:legend": {
+    "padding-block": "12px"
+  },
+  "element:legend child:v-avatar": {
+    "border": {
+      "value": "thin solid color-mix(in srgb, rgb(52,50,49) 20%, transparent)",
+      "var": "thin solid color-mix(in srgb, rgb(var(--v-theme-on-surface)) 20%, transparent)"
+    }
+  },
+  "element:legend child:v-chip__content": {
+    "width": "100%"
+  },
+  "element:legend child:v-chip-group/v-chip:not(.v-chip--selected)": {
+    "opacity": ".4"
+  },
+  "element:legend__text": {
+    "width": "100%",
+    "font-size": ".8125rem"
+  },
+  "element:tooltip-content child:v-list-item": {
+    "min-width": "100px",
+    "padding-inline": "0"
+  },
+  "element:tooltip-content child:v-list-item-subtitle": {
+    "opacity": "1"
+  },
+  "element:tooltip-content child:v-avatar": {
+    "border": {
+      "value": "thin solid color-mix(in srgb, rgb(238,238,238) 20%, transparent)",
+      "var": "thin solid color-mix(in srgb, rgb(var(--v-theme-on-surface-variant)) 20%, transparent)"
+    }
+  },
+  "usedInContexts": [
+    "v-chip"
+  ],
+  "figmaVariableCandidates": [
+    "--v-theme-on-surface",
+    "--v-theme-on-surface-variant"
+  ],
+  "propDefaults": null
+}

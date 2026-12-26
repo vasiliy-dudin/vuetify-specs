@@ -1,0 +1,26 @@
+{
+  "$meta": {
+    "component": "VDatePickerMonths",
+    "classBase": "v-date-picker-months",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "height": "288px"
+  },
+  "element:content": {
+    "height": "inherit",
+    "padding-inline": "36px"
+  },
+  "element:content child:v-btn": {
+    "--v-btn-height": "36px",
+    "text-transform": "none",
+    "padding-inline": "8px"
+  },
+  "propDefaults": null
+}

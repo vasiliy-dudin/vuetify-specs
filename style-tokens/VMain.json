@@ -1,0 +1,34 @@
+{
+  "$meta": {
+    "component": "VMain",
+    "classBase": "v-main",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "max-width": "100%",
+    "padding-left": "var(--v-layout-left)",
+    "padding-right": "var(--v-layout-right)",
+    "padding-top": "var(--v-layout-top)",
+    "padding-bottom": "var(--v-layout-bottom)"
+  },
+  "modifier:scrollable": {
+    "width": "100%",
+    "height": "100%"
+  },
+  "element:scroller": {
+    "max-width": "100%"
+  },
+  "modifier:scrollable element:scroller": {
+    "--v-layout-left": "0px",
+    "--v-layout-right": "0px",
+    "--v-layout-top": "0px",
+    "--v-layout-bottom": "0px"
+  },
+  "propDefaults": null
+}

@@ -1,0 +1,61 @@
+{
+  "$meta": {
+    "component": "VSlideGroup",
+    "classBase": "v-slide-group",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "modifier:vertical": {
+    "max-height": "inherit"
+  },
+  "modifier:vertical child:v-tab__slider": {
+    "width": "2px",
+    "height": "100%"
+  },
+  "modifier:vertical child:v-tab--slider-primary/v-tab__slider": {
+    "border-start-start-radius": "0",
+    "border-start-end-radius": "3px",
+    "border-end-end-radius": "3px",
+    "width": "3px",
+    "height": "1lh",
+    "margin-block": "auto"
+  },
+  "modifier:vertical combined:v-tabs": {
+    "--v-tabs-height": "48px",
+    "height": "auto"
+  },
+  "modifier:horizontal child:v-tab": {
+    "max-width": "360px"
+  },
+  "element:next": {
+    "min-width": "52px"
+  },
+  "element:prev": {
+    "min-width": "52px"
+  },
+  "element:next--disabled": {
+    "opacity": {
+      "value": "0.38",
+      "var": "var(--v-disabled-opacity)"
+    }
+  },
+  "element:prev--disabled": {
+    "opacity": {
+      "value": "0.38",
+      "var": "var(--v-disabled-opacity)"
+    }
+  },
+  "usedInContexts": [
+    "v-chip-group",
+    "v-tabs"
+  ],
+  "figmaVariableCandidates": [
+    "--v-disabled-opacity"
+  ],
+  "propDefaults": null
+}

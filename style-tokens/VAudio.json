@@ -1,0 +1,25 @@
+{
+  "$meta": {
+    "component": "VAudio",
+    "classBase": "v-audio",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "width": "100%",
+    "min-width": "200px"
+  },
+  "element:controls": {
+    "min-width": "0"
+  },
+  "element:error": {
+    "gap": "8px",
+    "font-size": ".875rem"
+  },
+  "propDefaults": null
+}

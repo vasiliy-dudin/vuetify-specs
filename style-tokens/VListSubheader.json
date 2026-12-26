@@ -1,0 +1,37 @@
+{
+  "$meta": {
+    "component": "VListSubheader",
+    "classBase": "v-list-subheader",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "background": "inherit",
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.6 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-medium-emphasis-opacity) * 100%), transparent)"
+    },
+    "min-height": "40px",
+    "padding-inline-end": "16px",
+    "font-size": ".875rem",
+    "font-weight": "400",
+    "line-height": "1.375rem"
+  },
+  "modifier:sticky": {
+    "background": "inherit"
+  },
+  "usedInContexts": [
+    "v-command-palette",
+    "v-list"
+  ],
+  "figmaVariableCandidates": [
+    "--v-medium-emphasis-opacity",
+    "--v-theme-on-surface"
+  ],
+  "propDefaults": null
+}

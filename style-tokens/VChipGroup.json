@@ -1,0 +1,37 @@
+{
+  "$meta": {
+    "component": "VChipGroup",
+    "classBase": "v-chip-group",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "min-width": "0",
+    "max-width": "100%",
+    "padding": "4px 0"
+  },
+  "child:v-chip": {
+    "margin": "4px 8px 4px 0"
+  },
+  "child:v-chip.v-chip--selected:not(.v-chip--disabled)/v-chip__overlay": {
+    "opacity": {
+      "value": "0.12",
+      "var": "var(--v-activated-opacity)"
+    }
+  },
+  "modifier:column child:v-slide-group__content": {
+    "max-width": "100%"
+  },
+  "usedInContexts": [
+    "v-pie"
+  ],
+  "figmaVariableCandidates": [
+    "--v-activated-opacity"
+  ],
+  "propDefaults": null
+}

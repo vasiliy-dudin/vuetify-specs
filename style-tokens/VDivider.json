@@ -1,0 +1,58 @@
+{
+  "$meta": {
+    "component": "VDivider",
+    "classBase": "v-divider",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "color": "inherit",
+    "height": "0",
+    "max-height": "0",
+    "opacity": {
+      "value": "0.12",
+      "var": "var(--v-border-opacity)"
+    },
+    "border-style": "solid",
+    "border-width": "thin 0 0",
+    "margin": "0 auto"
+  },
+  "modifier:vertical": {
+    "border-width": "0 thin 0 0",
+    "width": "0",
+    "max-width": "0",
+    "height": "auto",
+    "max-height": "100%",
+    "margin-left": "-1px"
+  },
+  "modifier:inset": {
+    "max-width": "calc(100% - 72px)",
+    "margin-inline-start": "72px"
+  },
+  "modifier:inset modifier:vertical": {
+    "max-height": "calc(100% - 16px)",
+    "margin-top": "8px",
+    "margin-bottom": "8px"
+  },
+  "element:content": {
+    "padding": "4px 0"
+  },
+  "element:wrapper--vertical": {
+    "height": "100%"
+  },
+  "usedInContexts": [
+    "v-command-palette",
+    "v-number-input",
+    "v-stepper",
+    "v-stepper-header"
+  ],
+  "figmaVariableCandidates": [
+    "--v-border-opacity"
+  ],
+  "propDefaults": null
+}

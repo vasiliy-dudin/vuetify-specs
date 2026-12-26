@@ -1,0 +1,64 @@
+{
+  "$meta": {
+    "component": "VSystemBar",
+    "classBase": "v-system-bar",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "width": "100%",
+    "max-width": "100%",
+    "height": "24px",
+    "padding-inline": "8px",
+    "box-shadow": {
+      "value": "0px 0px 0px 0px rgba(0, 0, 0, 0.3),0px 0px 0px 0px rgba(0, 0, 0, 0.15)",
+      "var": "0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 0%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent)"
+    },
+    "background": {
+      "value": "rgba(238,238,238)",
+      "var": "rgba(var(--v-theme-surface-light))"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(0,0,0) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface-light)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    },
+    "letter-spacing": ".0454545em",
+    "text-transform": "none",
+    "font-size": ".6875rem",
+    "font-weight": "500",
+    "line-height": "1.45455",
+    "padding-inline-end": "calc(var(--v-scrollbar-offset) + 8px)"
+  },
+  "child:v-icon": {
+    "opacity": {
+      "value": "0.6",
+      "var": "var(--v-medium-emphasis-opacity)"
+    }
+  },
+  "modifier:rounded": {
+    "border-radius": "0"
+  },
+  "modifier:window": {
+    "height": "32px"
+  },
+  "figmaVariableCandidates": [
+    "--v-elevation-overlay-color",
+    "--v-high-emphasis-opacity",
+    "--v-medium-emphasis-opacity",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity",
+    "--v-theme-on-surface-light",
+    "--v-theme-surface-light"
+  ],
+  "propDefaults": null
+}

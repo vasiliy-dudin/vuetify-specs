@@ -1,0 +1,21 @@
+{
+  "$meta": {
+    "component": "VAlertTitle",
+    "classBase": "v-alert-title",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "letter-spacing": "normal",
+    "text-transform": "none",
+    "font-size": "1.5rem",
+    "font-weight": "400",
+    "line-height": "1.75rem"
+  },
+  "propDefaults": null
+}

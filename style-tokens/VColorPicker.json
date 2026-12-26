@@ -1,0 +1,192 @@
+{
+  "$meta": {
+    "component": "VColorPicker",
+    "classBase": "v-color-picker",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "width": "300px"
+  },
+  "combined:v-sheet": {
+    "box-shadow": {
+      "value": "0px 1px 2px 0px rgba(0, 0, 0, 0.3),0px 1px 3px 1px rgba(0, 0, 0, 0.15)",
+      "var": "0px 1px 2px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 1px 3px 1px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 2%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 2%, transparent)"
+    },
+    "border-radius": "4px"
+  },
+  "modifier:flat": {
+    "box-shadow": {
+      "value": "0px 0px 0px 0px rgba(0, 0, 0, 0.3),0px 0px 0px 0px rgba(0, 0, 0, 0.15)",
+      "var": "0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 0%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent)"
+    }
+  },
+  "element:controls": {
+    "width": "100%",
+    "padding": "16px"
+  },
+  "modifier:flat element:track child:v-slider__thumb": {
+    "box-shadow": {
+      "value": "0px 0px 0px 0px rgba(0, 0, 0, 0.3),0px 0px 0px 0px rgba(0, 0, 0, 0.15)",
+      "var": "0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 0%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent)"
+    }
+  },
+  "relatedBlocks": {
+    "v-color-picker-canvas": {
+      "base": {
+        "width": "100%"
+      },
+      "element:dot": {
+        "background": "none",
+        "border-radius": "50%",
+        "width": "15px",
+        "height": "15px",
+        "box-shadow": "0 0 0 1.5px #fff, inset 0 0 1px 1.5px #0000004d"
+      },
+      "element:dot--disabled": {
+        "box-shadow": "0 0 0 1.5px #ffffffb3, inset 0 0 1px 1.5px #0000004d"
+      }
+    },
+    "v-color-picker-edit": {
+      "base": {
+        "margin-top": "24px"
+      },
+      "element:input": {
+        "width": "100%",
+        "margin-inline-end": "8px"
+      },
+      "element:input child:input pseudo:-webkit-outer-spin-button": {
+        "margin": "0"
+      },
+      "element:input child:input pseudo:-webkit-inner-spin-button": {
+        "margin": "0"
+      },
+      "element:input child:input": {
+        "font": "inherit",
+        "background": {
+          "value": "color-mix(in srgb, rgb(66,66,66) 20%, transparent)",
+          "var": "color-mix(in srgb, rgb(var(--v-theme-surface-variant)) 20%, transparent)"
+        },
+        "width": "100%",
+        "min-width": "0",
+        "height": "32px",
+        "color": {
+          "value": "rgba(52,50,49)",
+          "var": "rgba(var(--v-theme-on-surface))"
+        },
+        "border-style": "none",
+        "border-radius": "4px",
+        "outline": "none",
+        "margin": "0 0 8px",
+        "padding": "0"
+      },
+      "element:input child:span": {
+        "font-size": ".75rem"
+      }
+    },
+    "v-color-picker-preview": {
+      "base": {
+        "margin-bottom": "0"
+      },
+      "element:alpha child:v-slider-track__background": {
+        "background-image": "linear-gradient(to left, transparent, var(--v-color-picker-color-hsv)),url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==\")",
+        "background-color": "#0000",
+        "background-size": {
+          "value": "100% 100%,auto",
+          "var": "var(--v-slider-track-length, 100%) 100%,auto"
+        },
+        "background-repeat": "no-repeat, repeat"
+      },
+      "element:alpha child:v-slider-track__fill": {
+        "background-image": "linear-gradient(to left, transparent, var(--v-color-picker-color-hsv)),url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==\")",
+        "background-color": "#0000",
+        "background-size": {
+          "value": "100% 100%,auto",
+          "var": "var(--v-slider-track-length, 100%) 100%,auto"
+        },
+        "background-repeat": "no-repeat, repeat"
+      },
+      "element:sliders": {
+        "padding-inline-end": "8px"
+      },
+      "element:dot": {
+        "background": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==\")",
+        "border-radius": "50%",
+        "width": "30px",
+        "height": "30px",
+        "margin-inline-end": "24px"
+      },
+      "element:dot child:div": {
+        "width": "100%",
+        "height": "100%"
+      },
+      "element:hue child:v-slider-track__background": {
+        "background-image": "linear-gradient(to left, red 0%, #ff0 16.66%, #0f0 33.33%, #0ff 50%, #00f 66.66%, #f0f 83.33%, red 100%)"
+      },
+      "element:hue child:v-slider-track__fill": {
+        "background-image": "linear-gradient(to left, red 0%, #ff0 16.66%, #0f0 33.33%, #0ff 50%, #00f 66.66%, #f0f 83.33%, red 100%)"
+      },
+      "element:track": {
+        "width": "100%",
+        "margin": "0"
+      },
+      "element:eye-dropper": {
+        "margin-right": "12px"
+      }
+    },
+    "v-color-picker-swatches": {
+      "child:div": {
+        "padding": "8px"
+      },
+      "state:focus-visible element:color": {
+        "outline-offset": "1px",
+        "outline": "2px solid"
+      },
+      "element:swatch": {
+        "margin-bottom": "10px"
+      },
+      "element:color": {
+        "background": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAAXNSR0IArs4c6QAAACRJREFUKFNjPHTo0H8GJGBnZ8eIzGekgwJk+0BsdCtRHEQbBQBbbh0dIGKknQAAAABJRU5ErkJggg==\")",
+        "border-radius": "2px",
+        "width": "45px",
+        "height": "18px",
+        "max-height": "18px",
+        "margin": "2px 4px"
+      },
+      "element:color child:div": {
+        "width": "100%",
+        "height": "100%"
+      },
+      "element:color--disabled": {
+        "opacity": {
+          "value": "0.38",
+          "var": "var(--v-disabled-opacity)"
+        }
+      }
+    }
+  },
+  "figmaVariableCandidates": [
+    "--v-elevation-overlay-color",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity"
+  ],
+  "propDefaults": null
+}

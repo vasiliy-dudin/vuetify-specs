@@ -1,0 +1,28 @@
+{
+  "$meta": {
+    "component": "VThemeProvider",
+    "classBase": "v-theme-provider",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "background": {
+      "value": "rgb(240,241,243)",
+      "var": "rgb(var(--v-theme-background))"
+    },
+    "color": {
+      "value": "rgb(27,28,29)",
+      "var": "rgb(var(--v-theme-on-background))"
+    }
+  },
+  "figmaVariableCandidates": [
+    "--v-theme-background",
+    "--v-theme-on-background"
+  ],
+  "propDefaults": null
+}

@@ -1,0 +1,39 @@
+{
+  "$meta": {
+    "component": "VRow",
+    "classBase": "v-row",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "--v-row-columns": "12",
+    "gap": "var(--v-col-gap-y) var(--v-col-gap-x)",
+    "margin-top": "var(--v-col-gap-y)"
+  },
+  "density:default": {
+    "--v-col-gap-x": "24px",
+    "--v-col-gap-y": "24px"
+  },
+  "density:comfortable": {
+    "--v-col-gap-x": "16px",
+    "--v-col-gap-y": "16px"
+  },
+  "density:compact": {
+    "--v-col-gap-x": "8px",
+    "--v-col-gap-y": "8px"
+  },
+  "modifier:no-gutters": {
+    "--v-col-gap-x": "0px",
+    "--v-col-gap-y": "0px"
+  },
+  "modifier:gap": {
+    "--v-col-gap-x": "var(--v-row-gap-x)",
+    "--v-col-gap-y": "var(--v-row-gap-y)"
+  },
+  "propDefaults": null
+}

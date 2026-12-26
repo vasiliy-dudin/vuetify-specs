@@ -1,0 +1,116 @@
+{
+  "$meta": {
+    "component": "VNavigationDrawer",
+    "classBase": "v-navigation-drawer",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "background": {
+      "value": "rgb(251,249,249)",
+      "var": "rgb(var(--v-theme-surface))"
+    },
+    "border-color": {
+      "value": "rgba(0, 0, 0, 0.12)",
+      "var": "rgba(var(--v-border-color), var(--v-border-opacity))"
+    },
+    "border-style": "solid",
+    "border-width": "0",
+    "max-width": "100%",
+    "height": "100%",
+    "box-shadow": {
+      "value": "0px 0px 0px 0px rgba(0, 0, 0, 0.3),0px 0px 0px 0px rgba(0, 0, 0, 0.15)",
+      "var": "0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 0%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent)"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    }
+  },
+  "modifier:rail child:v-list-item/v-avatar": {
+    "--v-avatar-height": "24px"
+  },
+  "modifier:rail child:v-list-item__content": {
+    "min-width": "0"
+  },
+  "modifier:rail child:v-list-group__items": {
+    "min-width": "0"
+  },
+  "modifier:border": {
+    "box-shadow": "none",
+    "border-width": "thin"
+  },
+  "modifier:rounded": {
+    "border-radius": "4px"
+  },
+  "modifier:top": {
+    "border-bottom-width": "thin"
+  },
+  "modifier:bottom": {
+    "border-top-width": "thin"
+  },
+  "modifier:left": {
+    "border-right-width": "thin"
+  },
+  "modifier:right": {
+    "border-left-width": "thin"
+  },
+  "modifier:floating": {
+    "border": "none"
+  },
+  "modifier:sticky": {
+    "height": "auto"
+  },
+  "modifier:temporary state:active": {
+    "box-shadow": {
+      "value": "0px 2px 3px 0px rgba(0, 0, 0, 0.3),0px 6px 10px 4px rgba(0, 0, 0, 0.15)",
+      "var": "0px 2px 3px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 6px 10px 4px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 8%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 8%, transparent)"
+    }
+  },
+  "element:content": {
+    "max-width": "100%",
+    "height": "100%"
+  },
+  "element:img": {
+    "width": "100%",
+    "height": "100%"
+  },
+  "element:img child:img:not(.v-img__img)": {
+    "height": "inherit",
+    "width": "inherit"
+  },
+  "element:scrim": {
+    "width": "100%",
+    "height": "100%",
+    "opacity": {
+      "value": ".2",
+      "var": "var(--v-navigation-drawer-scrim-opacity, .2)"
+    },
+    "background": "#000"
+  },
+  "figmaVariableCandidates": [
+    "--v-border-color",
+    "--v-border-opacity",
+    "--v-elevation-overlay-color",
+    "--v-high-emphasis-opacity",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity",
+    "--v-theme-on-surface",
+    "--v-theme-surface"
+  ],
+  "propDefaults": null
+}

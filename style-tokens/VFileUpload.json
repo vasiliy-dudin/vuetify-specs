@@ -1,0 +1,63 @@
+{
+  "$meta": {
+    "component": "VFileUpload",
+    "classBase": "v-file-upload",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "element:loader": {
+    "border-radius": "inherit"
+  },
+  "relatedBlocks": {
+    "v-file-upload-divider": {
+      "base": {
+        "width": "100%",
+        "margin": "32px 0"
+      },
+      "child:v-divider__wrapper": {
+        "max-width": "100%"
+      }
+    },
+    "v-file-upload-icon": {
+      "base": {
+        "opacity": {
+          "value": "0.6",
+          "var": "var(--v-medium-emphasis-opacity)"
+        },
+        "margin-bottom": "1rem",
+        "font-size": "3rem"
+      }
+    },
+    "v-file-upload-inset": {
+      "base": {
+        "width": "100%"
+      },
+      "element:action": {
+        "width": "100%",
+        "padding": "8px 0"
+      }
+    },
+    "v-file-upload-subtitle": {
+      "base": {
+        "opacity": {
+          "value": "0.6",
+          "var": "var(--v-medium-emphasis-opacity)"
+        },
+        "margin-top": ".5rem",
+        "font-size": ".875rem"
+      }
+    },
+    "v-file-upload-title": {
+      "base": {
+        "font-size": "1.5rem",
+        "font-weight": "600"
+      }
+    }
+  },
+  "propDefaults": null
+}

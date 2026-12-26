@@ -1,0 +1,89 @@
+{
+  "$meta": {
+    "component": "VTreeview",
+    "classBase": "v-treeview",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "--v-treeview-indent-line-color": {
+      "value": "rgb(52,50,49)",
+      "var": "rgb(var(--v-theme-on-surface))"
+    },
+    "--v-treeview-indent-line-opacity": ".4"
+  },
+  "child:v-list-item--slim/v-list-item__prepend/v-icon/v-list-item__spacer": {
+    "width": {
+      "value": "10px",
+      "var": "var(--v-list-prepend-gap, 10px)"
+    }
+  },
+  "child:v-list-item--slim/v-list-item__prepend:not(:has(.v-list-item-action))/v-icon": {
+    "margin-inline-start": "-6px"
+  },
+  "combined:v-list-item-action": {
+    "margin-inline": "min(0px,-1*(var(--v-selection-control-size) - 28px)/2)"
+  },
+  "modifier:fluid child:v-treeview-item__level": {
+    "width": "0"
+  },
+  "relatedBlocks": {
+    "v-treeview-indent-line": {
+      "base": {
+        "border": "0px solid var(--v-treeview-indent-line-color)"
+      },
+      "pseudo:before": {
+        "border": "0px solid var(--v-treeview-indent-line-color)"
+      },
+      "modifier:leaf": {
+        "border-inline-start-width": "1px",
+        "width": "calc(50% + 1px)",
+        "height": "100%"
+      },
+      "modifier:leaf pseudo:before": {
+        "border-bottom-width": "1px",
+        "width": "calc(100% - 4px)",
+        "height": "calc(50% + 1px)"
+      },
+      "modifier:line": {
+        "border-inline-start-width": "1px",
+        "width": "calc(50% + 1px)",
+        "height": "100%"
+      },
+      "modifier:leaf-link": {
+        "border-bottom-width": "1px",
+        "height": "calc(50% + 1px)",
+        "margin-inline": "0 6px"
+      },
+      "modifier:last-leaf": {
+        "border-inline-start-width": "1px",
+        "border-bottom-width": "1px",
+        "border-bottom-left-radius": "0",
+        "height": "calc(50% + 1px)",
+        "margin-inline-start": "calc(50% - 1px)",
+        "border-bottom-right-radius": "4px",
+        "margin-inline-end": "4px"
+      }
+    },
+    "v-treeview-indent-lines": {
+      "combined:v-treeview": {
+        "margin-inline": "min(0px,-1*(var(--v-selection-control-size) - 28px)/2)"
+      },
+      "base": {
+        "height": "100%",
+        "opacity": "var(--v-treeview-indent-line-opacity)",
+        "padding-block": "0",
+        "padding-inline-start": "8px"
+      }
+    }
+  },
+  "figmaVariableCandidates": [
+    "--v-theme-on-surface"
+  ],
+  "propDefaults": null
+}

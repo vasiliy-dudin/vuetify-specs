@@ -1,0 +1,31 @@
+{
+  "$meta": {
+    "component": "VHighlight",
+    "classBase": "v-highlight",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "element:mark": {
+    "background": {
+      "value": "color-mix(in srgb, currentColor 8%, transparent)",
+      "var": "var(--v-highlight-background, color-mix(in srgb, currentColor var(--v-highlight-opacity, 8%), transparent))"
+    },
+    "border-radius": {
+      "value": "2px",
+      "var": "var(--v-highlight-border-radius, 2px)"
+    },
+    "color": {
+      "value": "inherit",
+      "var": "var(--v-highlight-color, inherit)"
+    }
+  },
+  "figmaVariableCandidates": [
+    "--v-highlight-opacity"
+  ],
+  "propDefaults": null
+}

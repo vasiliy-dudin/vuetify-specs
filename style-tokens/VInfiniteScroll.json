@@ -1,0 +1,49 @@
+{
+  "$meta": {
+    "component": "VInfiniteScroll",
+    "classBase": "v-infinite-scroll",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "modifier:horizontal child:v-infinite-scroll-intersect": {
+    "height": "100%",
+    "width": {
+      "value": "1px",
+      "var": "var(--v-infinite-margin-size, 1px)"
+    }
+  },
+  "modifier:vertical child:v-infinite-scroll-intersect": {
+    "width": "100%",
+    "height": "1px"
+  },
+  "element:side": {
+    "padding": "0"
+  },
+  "has:>div:only-child:empty element:side": {
+    "padding": "0"
+  },
+  "relatedBlocks": {
+    "v-infinite-scroll-intersect": {
+      "base": {
+        "margin-top": {
+          "value": "calc(1px * -1)",
+          "var": "calc(var(--v-infinite-margin-size, 1px) * -1)"
+        },
+        "margin-bottom": {
+          "value": "calc(calc(1px * -1)*-1)",
+          "var": "calc(calc(var(--v-infinite-margin-size, 1px) * -1)*-1)"
+        },
+        "--v-infinite-margin": {
+          "value": "calc(1px * -1)",
+          "var": "calc(var(--v-infinite-margin-size, 1px) * -1)"
+        }
+      }
+    }
+  },
+  "propDefaults": null
+}

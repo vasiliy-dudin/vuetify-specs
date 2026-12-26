@@ -1,0 +1,46 @@
+{
+  "$meta": {
+    "component": "VFab",
+    "classBase": "v-fab",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "child:v-btn--variant-elevated": {
+    "box-shadow": {
+      "value": "0px 1px 3px 0px rgba(0, 0, 0, 0.3),0px 4px 8px 3px rgba(0, 0, 0, 0.15)",
+      "var": "0px 1px 3px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 4px 8px 3px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 6%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 6%, transparent)"
+    }
+  },
+  "modifier:extended child:v-btn": {
+    "border-radius": "9999px"
+  },
+  "state:hover child:v-btn--variant-elevated": {
+    "box-shadow": {
+      "value": "0px 2px 3px 0px rgba(0, 0, 0, 0.3),0px 6px 10px 4px rgba(0, 0, 0, 0.15)",
+      "var": "0px 2px 3px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 6px 10px 4px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 8%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 8%, transparent)"
+    }
+  },
+  "modifier:app element:container": {
+    "margin": "12px"
+  },
+  "figmaVariableCandidates": [
+    "--v-elevation-overlay-color",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity"
+  ],
+  "propDefaults": null
+}

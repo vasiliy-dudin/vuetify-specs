@@ -1,0 +1,29 @@
+{
+  "$meta": {
+    "component": "VDateInput",
+    "classBase": "v-date-input",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "element:format-hint": {
+    "opacity": {
+      "value": "0.38",
+      "var": "var(--v-disabled-opacity)"
+    },
+    "padding": "inherit"
+  },
+  "element:format-hint child:span": {
+    "opacity": "0"
+  },
+  "figmaVariableCandidates": [
+    "--v-disabled-opacity"
+  ],
+  "propDefaults": {
+    "variant": "outlined"
+  }
+}

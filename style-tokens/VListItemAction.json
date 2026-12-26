@@ -1,0 +1,27 @@
+{
+  "$meta": {
+    "component": "VListItemAction",
+    "classBase": "v-list-item-action",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "combined:v-treeview": {
+    "margin-inline": "min(0px,-1*(var(--v-selection-control-size) - 28px)/2)"
+  },
+  "modifier:start": {
+    "margin-inline": "-8px 8px"
+  },
+  "modifier:end": {
+    "margin-inline": "8px -8px"
+  },
+  "usedInContexts": [
+    "v-list-item",
+    "v-treeview-item"
+  ],
+  "propDefaults": null
+}

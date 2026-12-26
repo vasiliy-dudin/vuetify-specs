@@ -1,0 +1,64 @@
+{
+  "$meta": {
+    "component": "VLoadingIndicator",
+    "classBase": "v-loading-indicator",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "--v-loading-indicator-shape-size": "62.5%",
+    "width": "48px",
+    "height": "48px"
+  },
+  "size:x-small": {
+    "--v-loading-indicator-shape-size": "24px",
+    "width": "32px",
+    "height": "32px"
+  },
+  "size:small": {
+    "--v-loading-indicator-shape-size": "32px",
+    "width": "40px",
+    "height": "40px"
+  },
+  "size:default": {
+    "--v-loading-indicator-shape-size": "38px",
+    "width": "48px",
+    "height": "48px"
+  },
+  "size:large": {
+    "--v-loading-indicator-shape-size": "40px",
+    "width": "64px",
+    "height": "64px"
+  },
+  "size:x-large": {
+    "--v-loading-indicator-shape-size": "50px",
+    "width": "80px",
+    "height": "80px"
+  },
+  "element:shape": {
+    "height": "var(--v-loading-indicator-shape-size)",
+    "width": "var(--v-loading-indicator-shape-size)"
+  },
+  "element:container": {
+    "border-radius": "50%"
+  },
+  "element:container--tonal": {
+    "opacity": {
+      "value": "0.12",
+      "var": "var(--v-activated-opacity)"
+    },
+    "background": "currentColor"
+  },
+  "usedInContexts": [
+    "v-progress"
+  ],
+  "figmaVariableCandidates": [
+    "--v-activated-opacity"
+  ],
+  "propDefaults": null
+}

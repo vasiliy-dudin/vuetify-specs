@@ -1,0 +1,39 @@
+{
+  "$meta": {
+    "component": "VBreadcrumbsItem",
+    "classBase": "v-breadcrumbs-item",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "color": "inherit",
+    "padding": "0 4px",
+    "text-decoration": "none"
+  },
+  "child:v-icon": {
+    "margin-inline": "-4px 2px",
+    "font-size": "1rem"
+  },
+  "modifier:link": {
+    "color": "inherit",
+    "text-decoration": "none"
+  },
+  "state:disabled": {
+    "opacity": {
+      "value": "0.38",
+      "var": "var(--v-disabled-opacity)"
+    }
+  },
+  "modifier:link state:hover": {
+    "text-decoration": "underline"
+  },
+  "figmaVariableCandidates": [
+    "--v-disabled-opacity"
+  ],
+  "propDefaults": null
+}

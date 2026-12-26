@@ -1,0 +1,102 @@
+{
+  "$meta": {
+    "component": "VTimePickerClock",
+    "classBase": "v-time-picker-clock",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "background": {
+      "value": "rgb(238,238,238)",
+      "var": "rgb(var(--v-theme-surface-light))"
+    },
+    "color": {
+      "value": "rgb(27,28,29)",
+      "var": "rgb(var(--v-theme-on-background))"
+    },
+    "--v-time-picker-clock-inner-scale": ".62",
+    "border-radius": "50%",
+    "max-width": "256px",
+    "margin": "24px"
+  },
+  "pseudo:after": {
+    "color": {
+      "value": "rgb(53,69,225)",
+      "var": "rgb(var(--v-theme-primary))"
+    }
+  },
+  "element:item--active": {
+    "background-color": {
+      "value": "rgb(66,66,66)",
+      "var": "rgb(var(--v-theme-surface-variant))"
+    },
+    "color": {
+      "value": "rgb(238,238,238)",
+      "var": "rgb(var(--v-theme-on-surface-variant))"
+    }
+  },
+  "element:container": {
+    "padding": "10px"
+  },
+  "element:hand": {
+    "background-color": "currentColor",
+    "width": "2px",
+    "height": "calc(50% - 4px)"
+  },
+  "element:hand pseudo:before": {
+    "background": "none",
+    "border": "2px solid",
+    "border-radius": "100%",
+    "width": "10px",
+    "height": "10px"
+  },
+  "element:hand pseudo:after": {
+    "background-color": "currentColor",
+    "border-radius": "100%",
+    "width": "8px",
+    "height": "8px"
+  },
+  "element:hand--inner pseudo:after": {
+    "height": "14px"
+  },
+  "element:item--disabled": {
+    "opacity": {
+      "value": "0.38",
+      "var": "var(--v-disabled-opacity)"
+    }
+  },
+  "element:item": {
+    "border-radius": "100%",
+    "width": "40px",
+    "height": "40px",
+    "font-size": "16px"
+  },
+  "element:item pseudo:before": {
+    "border-radius": "100%",
+    "width": "40px",
+    "height": "40px"
+  },
+  "element:item pseudo:after": {
+    "border-radius": "100%",
+    "width": "40px",
+    "height": "40px"
+  },
+  "usedInContexts": [
+    "v-picker"
+  ],
+  "figmaVariableCandidates": [
+    "--v-disabled-opacity",
+    "--v-theme-background",
+    "--v-theme-on-background",
+    "--v-theme-on-surface-variant",
+    "--v-theme-primary",
+    "--v-theme-surface-light",
+    "--v-theme-surface-variant"
+  ],
+  "propDefaults": null
+}

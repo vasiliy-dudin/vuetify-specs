@@ -1,0 +1,32 @@
+{
+  "$meta": {
+    "component": "VCardSubtitle",
+    "classBase": "v-card-subtitle",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "letter-spacing": ".0178571em",
+    "opacity": {
+      "value": "0.6",
+      "var": "var(--v-card-subtitle-opacity, var(--v-medium-emphasis-opacity))"
+    },
+    "text-transform": "none",
+    "padding": "0 1rem",
+    "font-size": ".875rem",
+    "font-weight": "400"
+  },
+  "usedInContexts": [
+    "v-card",
+    "v-card-item"
+  ],
+  "figmaVariableCandidates": [
+    "--v-medium-emphasis-opacity"
+  ],
+  "propDefaults": null
+}

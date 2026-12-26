@@ -1,0 +1,618 @@
+{
+  "$meta": {
+    "component": "VField",
+    "classBase": "v-field",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "child:v-text-field__prefix": {
+    "padding-inline-start": "var(--v-field-padding-start)"
+  },
+  "child:v-text-field__suffix": {
+    "padding-inline-end": "var(--v-field-padding-end)"
+  },
+  "base": {
+    "letter-spacing": ".009375em",
+    "--v-theme-overlay-multiplier": "1",
+    "--v-field-padding-start": "16px",
+    "--v-field-padding-end": "16px",
+    "--v-field-padding-top": "8px",
+    "--v-field-padding-bottom": "4px",
+    "--v-field-input-padding-top": {
+      "value": "calc(8px + 0px)",
+      "var": "calc(var(--v-field-padding-top, 8px) + var(--v-input-padding-top, 0px))"
+    },
+    "--v-field-input-padding-bottom": {
+      "value": "4px",
+      "var": "var(--v-field-padding-bottom, 4px)"
+    },
+    "border-radius": "4px",
+    "max-width": "100%",
+    "font-size": "16px"
+  },
+  "child:v-chip": {
+    "--v-chip-height": "24px"
+  },
+  "variant:solo": {
+    "background": {
+      "value": "rgb(251,249,249)",
+      "var": "rgb(var(--v-theme-surface))"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    },
+    "box-shadow": {
+      "value": "0px 1px 2px 0px rgba(0, 0, 0, 0.3),0px 1px 3px 1px rgba(0, 0, 0, 0.15)",
+      "var": "0px 1px 2px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 1px 3px 1px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 2%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 2%, transparent)"
+    },
+    "border-color": "#0000"
+  },
+  "variant:solo state:focused combined:v-otp-input element:overlay": {
+    "opacity": "calc(var(--v-theme-overlay-multiplier)*.04)"
+  },
+  "variant:solo-filled": {
+    "background": {
+      "value": "rgb(251,249,249)",
+      "var": "rgb(var(--v-theme-surface))"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    },
+    "box-shadow": {
+      "value": "0px 1px 2px 0px rgba(0, 0, 0, 0.3),0px 1px 3px 1px rgba(0, 0, 0, 0.15)",
+      "var": "0px 1px 2px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 1px 3px 1px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 2%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 2%, transparent)"
+    },
+    "border-color": "#0000"
+  },
+  "variant:solo-filled element:overlay": {
+    "opacity": ".04",
+    "background-color": "currentColor"
+  },
+  "variant:solo-filled state:focused element:overlay": {
+    "opacity": {
+      "value": "calc((.04 + 0.12)*var(--v-theme-overlay-multiplier))",
+      "var": "calc((.04 + var(--v-focus-opacity))*var(--v-theme-overlay-multiplier))"
+    }
+  },
+  "variant:solo-filled state:focused combined:v-otp-input element:overlay": {
+    "opacity": "calc(var(--v-theme-overlay-multiplier)*.04)"
+  },
+  "variant:solo-inverted": {
+    "background": {
+      "value": "rgb(251,249,249)",
+      "var": "rgb(var(--v-theme-surface))"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    },
+    "box-shadow": {
+      "value": "0px 1px 2px 0px rgba(0, 0, 0, 0.3),0px 1px 3px 1px rgba(0, 0, 0, 0.15)",
+      "var": "0px 1px 2px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 1px 3px 1px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 2%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 2%, transparent)"
+    },
+    "border-color": "#0000"
+  },
+  "variant:solo-inverted state:focused": {
+    "color": {
+      "value": "rgb(238,238,238)",
+      "var": "rgb(var(--v-theme-on-surface-variant))"
+    }
+  },
+  "variant:solo-inverted modifier:has-background element:overlay": {
+    "opacity": "0"
+  },
+  "variant:solo-inverted state:focused element:overlay": {
+    "background-color": {
+      "value": "rgb(66,66,66)",
+      "var": "rgb(var(--v-theme-surface-variant))"
+    },
+    "opacity": "1"
+  },
+  "variant:solo-inverted state:focused combined:v-otp-input element:overlay": {
+    "opacity": ".5"
+  },
+  "variant:filled": {
+    "border-bottom-right-radius": "0",
+    "border-bottom-left-radius": "0"
+  },
+  "variant:filled element:outline pseudo:before": {
+    "border-style": "solid",
+    "border-color": "currentColor",
+    "border-width": "0 0 var(--v-field-border-width)",
+    "opacity": "var(--v-field-border-opacity)",
+    "width": "100%",
+    "height": "100%"
+  },
+  "variant:filled element:outline pseudo:after": {
+    "border": "0 solid",
+    "border-bottom-width": "2px",
+    "width": "100%",
+    "height": "100%"
+  },
+  "variant:filled element:overlay": {
+    "opacity": ".04",
+    "background-color": "currentColor"
+  },
+  "variant:filled modifier:has-background element:overlay": {
+    "opacity": "0"
+  },
+  "variant:filled state:focused element:overlay": {
+    "opacity": {
+      "value": "calc((.04 + 0.12)*var(--v-theme-overlay-multiplier))",
+      "var": "calc((.04 + var(--v-focus-opacity))*var(--v-theme-overlay-multiplier))"
+    }
+  },
+  "variant:filled state:focused combined:v-otp-input element:outline pseudo:after": {
+    "opacity": ".5"
+  },
+  "variant:outlined": {
+    "--v-field-padding-top": "0px"
+  },
+  "variant:outlined child:v-label.v-field-label--floating": {
+    "max-width": "100%",
+    "margin": "0 4px"
+  },
+  "variant:outlined state:focused element:outline": {
+    "--v-field-border-width": "2px"
+  },
+  "variant:outlined element:outline": {
+    "border-radius": "inherit"
+  },
+  "variant:outlined element:outline__start": {
+    "opacity": "var(--v-field-border-opacity)",
+    "border": "0 solid",
+    "border-top-width": "var(--v-field-border-width)",
+    "border-bottom-width": "var(--v-field-border-width)",
+    "border-inline-start-width": "var(--v-field-border-width)",
+    "border-start-start-radius": "inherit",
+    "border-start-end-radius": "0",
+    "border-end-end-radius": "0",
+    "border-end-start-radius": "inherit"
+  },
+  "variant:outlined element:outline__notch pseudo:before": {
+    "opacity": "var(--v-field-border-opacity)",
+    "border": "0 solid",
+    "width": "100%",
+    "height": "100%",
+    "border-width": "var(--v-field-border-width) 0 0"
+  },
+  "variant:outlined element:outline__notch pseudo:after": {
+    "opacity": "var(--v-field-border-opacity)",
+    "border": "0 solid",
+    "width": "100%",
+    "height": "100%",
+    "border-width": "0 0 var(--v-field-border-width)"
+  },
+  "variant:outlined element:outline__end": {
+    "opacity": "var(--v-field-border-opacity)",
+    "border": "0 solid",
+    "border-top-width": "var(--v-field-border-width)",
+    "border-bottom-width": "var(--v-field-border-width)",
+    "border-inline-end-width": "var(--v-field-border-width)",
+    "border-start-start-radius": "0",
+    "border-start-end-radius": "inherit",
+    "border-end-end-radius": "inherit",
+    "border-end-start-radius": "0"
+  },
+  "variant:outlined modifier:reverse element:outline__start": {
+    "border-inline-end-width": "var(--v-field-border-width)",
+    "border-inline-start-width": "0",
+    "border-start-start-radius": "0",
+    "border-start-end-radius": "inherit",
+    "border-end-end-radius": "inherit",
+    "border-end-start-radius": "0"
+  },
+  "variant:outlined element:outline__notch": {
+    "max-width": "calc(100% - 24px)"
+  },
+  "variant:outlined modifier:rounded element:outline__notch": {
+    "max-width": "calc(100% - var(--v-input-control-height))"
+  },
+  "variant:outlined attr:[class^=\"rounded-\"] element:outline__notch": {
+    "max-width": "calc(100% - var(--v-input-control-height))"
+  },
+  "variant:outlined state:active element:outline__notch pseudo:before": {
+    "opacity": "0"
+  },
+  "variant:outlined modifier:reverse element:outline__end": {
+    "border-inline-end-width": "0",
+    "border-inline-start-width": "var(--v-field-border-width)",
+    "border-start-start-radius": "inherit",
+    "border-start-end-radius": "0",
+    "border-end-end-radius": "0",
+    "border-end-start-radius": "inherit"
+  },
+  "variant:outlined element:loader": {
+    "width": "calc(100% - 2px)"
+  },
+  "variant:plain": {
+    "border-radius": "0",
+    "padding": "0",
+    "--v-field-padding-start": "0px",
+    "--v-field-padding-end": "0px"
+  },
+  "variant:plain element:append-inner": {
+    "padding-top": {
+      "value": "calc(8px + 0px)",
+      "var": "calc(var(--v-field-padding-top, 8px) + var(--v-input-padding-top, 0px))"
+    },
+    "padding-bottom": {
+      "value": "4px",
+      "var": "var(--v-field-padding-bottom, 4px)"
+    }
+  },
+  "variant:plain element:clearable": {
+    "padding-top": {
+      "value": "calc(8px + 0px)",
+      "var": "calc(var(--v-field-padding-top, 8px) + var(--v-input-padding-top, 0px))"
+    },
+    "padding-bottom": {
+      "value": "4px",
+      "var": "var(--v-field-padding-bottom, 4px)"
+    }
+  },
+  "variant:plain element:prepend-inner": {
+    "padding-top": {
+      "value": "calc(8px + 0px)",
+      "var": "calc(var(--v-field-padding-top, 8px) + var(--v-input-padding-top, 0px))"
+    },
+    "padding-bottom": {
+      "value": "4px",
+      "var": "var(--v-field-padding-bottom, 4px)"
+    }
+  },
+  "variant:plain child:v-label.v-field-label--floating": {
+    "margin": "0"
+  },
+  "variant:plain state:focused combined:v-otp-input element:overlay": {
+    "opacity": "calc(var(--v-theme-overlay-multiplier)*.04)"
+  },
+  "variant:underlined": {
+    "border-radius": "0",
+    "padding": "0",
+    "--v-field-padding-start": "0px",
+    "--v-field-padding-end": "0px"
+  },
+  "variant:underlined element:append-inner": {
+    "padding-top": {
+      "value": "calc(8px + 0px)",
+      "var": "calc(var(--v-field-padding-top, 8px) + var(--v-input-padding-top, 0px))"
+    },
+    "padding-bottom": {
+      "value": "4px",
+      "var": "var(--v-field-padding-bottom, 4px)"
+    }
+  },
+  "variant:underlined element:clearable": {
+    "padding-top": {
+      "value": "calc(8px + 0px)",
+      "var": "calc(var(--v-field-padding-top, 8px) + var(--v-input-padding-top, 0px))"
+    },
+    "padding-bottom": {
+      "value": "4px",
+      "var": "var(--v-field-padding-bottom, 4px)"
+    }
+  },
+  "variant:underlined element:prepend-inner": {
+    "padding-top": {
+      "value": "calc(8px + 0px)",
+      "var": "calc(var(--v-field-padding-top, 8px) + var(--v-input-padding-top, 0px))"
+    },
+    "padding-bottom": {
+      "value": "4px",
+      "var": "var(--v-field-padding-bottom, 4px)"
+    }
+  },
+  "variant:underlined child:v-label.v-field-label--floating": {
+    "margin": "0"
+  },
+  "variant:underlined element:outline pseudo:before": {
+    "border-style": "solid",
+    "border-color": "currentColor",
+    "border-width": "0 0 var(--v-field-border-width)",
+    "opacity": "var(--v-field-border-opacity)",
+    "width": "100%",
+    "height": "100%"
+  },
+  "variant:underlined element:outline pseudo:after": {
+    "border": "0 solid",
+    "border-bottom-width": "2px",
+    "width": "100%",
+    "height": "100%"
+  },
+  "variant:underlined combined:v-number-input element:append-inner": {
+    "padding-top": "var(--v-field-padding-top)",
+    "margin-top": {
+      "value": "0",
+      "var": "var(--v-input-padding-top, 0)"
+    }
+  },
+  "variant:underlined state:focused combined:v-otp-input element:outline pseudo:after": {
+    "opacity": ".5"
+  },
+  "modifier:reverse child:v-text-field__prefix": {
+    "padding-inline-end": "var(--v-field-padding-end)"
+  },
+  "modifier:reverse child:v-text-field__suffix": {
+    "padding-inline-start": "var(--v-field-padding-start)"
+  },
+  "modifier:prepended": {
+    "padding-inline-start": "12px",
+    "--v-field-padding-start": "6px"
+  },
+  "modifier:appended": {
+    "padding-inline-end": "12px",
+    "--v-field-padding-end": "6px"
+  },
+  "modifier:single-line": {
+    "--v-field-padding-top": "0px"
+  },
+  "modifier:no-label": {
+    "--v-field-padding-top": "0px"
+  },
+  "modifier:flat": {
+    "box-shadow": "none"
+  },
+  "modifier:rounded": {
+    "border-radius": "24px"
+  },
+  "state:active child:v-text-field__prefix": {
+    "opacity": "1"
+  },
+  "state:active child:v-text-field__suffix": {
+    "opacity": "1"
+  },
+  "state:active element:input": {
+    "outline": "none"
+  },
+  "state:disabled child:v-text-field__prefix": {
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.38 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-disabled-opacity) * 100%), transparent)"
+    }
+  },
+  "state:disabled child:v-text-field__suffix": {
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.38 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-disabled-opacity) * 100%), transparent)"
+    }
+  },
+  "state:disabled": {
+    "opacity": {
+      "value": "0.38",
+      "var": "var(--v-disabled-opacity)"
+    }
+  },
+  "state:disabled element:prepend-inner child:v-icon": {
+    "opacity": "1"
+  },
+  "state:disabled element:append-inner child:v-icon": {
+    "opacity": "1"
+  },
+  "state:disabled element:clearable child:v-icon": {
+    "opacity": "1"
+  },
+  "state:focus element:input": {
+    "outline": "none"
+  },
+  "state:focused element:prepend-inner": {
+    "opacity": "1"
+  },
+  "state:focused element:append-inner": {
+    "opacity": "1"
+  },
+  "modifier:glow state:focused element:prepend-inner child:v-icon": {
+    "opacity": "1"
+  },
+  "modifier:glow state:focused element:append-inner child:v-icon": {
+    "opacity": "1"
+  },
+  "modifier:glow state:focused element:clearable child:v-icon": {
+    "opacity": "1"
+  },
+  "state:focused element:clearable": {
+    "opacity": "1"
+  },
+  "state:focused child:v-label.v-field-label": {
+    "opacity": "1"
+  },
+  "state:focused element:outline": {
+    "--v-field-border-opacity": "1"
+  },
+  "state:error element:prepend-inner child:v-icon": {
+    "opacity": "1",
+    "color": {
+      "value": "rgb(173,45,73)",
+      "var": "rgb(var(--v-theme-error))"
+    }
+  },
+  "state:error element:append-inner child:v-icon": {
+    "opacity": "1",
+    "color": {
+      "value": "rgb(173,45,73)",
+      "var": "rgb(var(--v-theme-error))"
+    }
+  },
+  "state:error element:clearable child:v-icon": {
+    "opacity": "1",
+    "color": {
+      "value": "rgb(173,45,73)",
+      "var": "rgb(var(--v-theme-error))"
+    }
+  },
+  "state:error child:v-label.v-field-label": {
+    "opacity": "1",
+    "color": {
+      "value": "rgb(173,45,73)",
+      "var": "rgb(var(--v-theme-error))"
+    }
+  },
+  "state:error element:outline": {
+    "color": {
+      "value": "rgb(173,45,73)",
+      "var": "rgb(var(--v-theme-error))"
+    }
+  },
+  "state:loading element:outline pseudo:after": {
+    "opacity": "0"
+  },
+  "state:loading element:outline pseudo:before": {
+    "opacity": "0"
+  },
+  "element:input": {
+    "color": "currentColor",
+    "letter-spacing": ".009375em",
+    "opacity": {
+      "value": "0.87",
+      "var": "var(--v-high-emphasis-opacity)"
+    },
+    "min-height": {
+      "value": "max(56px, 1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom))",
+      "var": "max(var(--v-input-control-height, 56px), 1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom))"
+    },
+    "min-width": "0",
+    "padding-inline": "var(--v-field-padding-start) var(--v-field-padding-end)",
+    "padding-top": "var(--v-field-input-padding-top)",
+    "padding-bottom": "var(--v-field-input-padding-bottom)",
+    "width": "100%",
+    "background-color": "#0000",
+    "border-style": "none",
+    "margin": "0",
+    "padding": "0",
+    "box-shadow": "none"
+  },
+  "element:input child:input": {
+    "letter-spacing": "inherit"
+  },
+  "element:input pseudo:placeholder": {
+    "color": "currentColor",
+    "opacity": {
+      "value": "0.38",
+      "var": "var(--v-disabled-opacity)"
+    }
+  },
+  "element:prepend-inner": {
+    "padding-inline-end": "var(--v-field-padding-after)",
+    "padding-top": {
+      "value": "8px",
+      "var": "var(--v-input-padding-top, 8px)"
+    }
+  },
+  "modifier:center-affix element:prepend-inner": {
+    "padding-top": "0"
+  },
+  "element:prepend-inner child:v-icon": {
+    "opacity": {
+      "value": "0.6",
+      "var": "var(--v-medium-emphasis-opacity)"
+    }
+  },
+  "element:clearable": {
+    "padding-top": {
+      "value": "8px",
+      "var": "var(--v-input-padding-top, 8px)"
+    },
+    "opacity": "0",
+    "margin-inline": "4px"
+  },
+  "modifier:center-affix element:clearable": {
+    "padding-top": "0"
+  },
+  "element:clearable child:v-icon": {
+    "opacity": {
+      "value": "0.6",
+      "var": "var(--v-medium-emphasis-opacity)"
+    }
+  },
+  "modifier:persistent-clear element:clearable": {
+    "opacity": "1"
+  },
+  "element:append-inner": {
+    "padding-inline-start": "var(--v-field-padding-after)",
+    "padding-top": {
+      "value": "8px",
+      "var": "var(--v-input-padding-top, 8px)"
+    }
+  },
+  "modifier:center-affix element:append-inner": {
+    "padding-top": "0"
+  },
+  "element:append-inner child:v-icon": {
+    "opacity": {
+      "value": "0.6",
+      "var": "var(--v-medium-emphasis-opacity)"
+    }
+  },
+  "combined:v-number-input element:append-inner": {
+    "margin-inline": "0 8px"
+  },
+  "element:outline": {
+    "--v-field-border-width": "1px",
+    "--v-field-border-opacity": ".38",
+    "width": "100%",
+    "height": "100%"
+  },
+  "element:loader": {
+    "border-top-left-radius": "0",
+    "border-top-right-radius": "0",
+    "border-bottom-left-radius": "inherit",
+    "border-bottom-right-radius": "inherit",
+    "width": "100%"
+  },
+  "element:overlay": {
+    "border-radius": "inherit",
+    "width": "100%",
+    "height": "100%"
+  },
+  "usedInContexts": [
+    "v-autocomplete",
+    "v-combobox",
+    "v-file-input",
+    "v-input",
+    "v-number-input",
+    "v-otp-group",
+    "v-otp-input",
+    "v-select",
+    "v-text-field",
+    "v-textarea",
+    "v-time-picker",
+    "v-time-picker-controls"
+  ],
+  "figmaVariableCandidates": [
+    "--v-disabled-opacity",
+    "--v-elevation-overlay-color",
+    "--v-focus-opacity",
+    "--v-high-emphasis-opacity",
+    "--v-hover-opacity",
+    "--v-medium-emphasis-opacity",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity",
+    "--v-theme-error",
+    "--v-theme-on-surface",
+    "--v-theme-on-surface-variant",
+    "--v-theme-surface",
+    "--v-theme-surface-light",
+    "--v-theme-surface-variant"
+  ],
+  "propDefaults": null
+}

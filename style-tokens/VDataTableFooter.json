@@ -1,0 +1,33 @@
+{
+  "$meta": {
+    "component": "VDataTableFooter",
+    "classBase": "v-data-table-footer",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "padding": "8px 4px"
+  },
+  "element:items-per-page child:span": {
+    "padding-inline-end": "8px"
+  },
+  "element:items-per-page child:v-select": {
+    "width": "90px"
+  },
+  "element:info": {
+    "min-width": "116px",
+    "padding": "0 16px"
+  },
+  "element:paginationz": {
+    "margin-inline-start": "16px"
+  },
+  "element:page": {
+    "padding": "0 8px"
+  },
+  "propDefaults": null
+}

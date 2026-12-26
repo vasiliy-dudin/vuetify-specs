@@ -1,0 +1,58 @@
+{
+  "$meta": {
+    "component": "VCarousel",
+    "classBase": "v-carousel",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "width": "100%"
+  },
+  "state:hover element:controls__item": {
+    "background": "none"
+  },
+  "state:hover element:controls__item child:v-icon": {
+    "opacity": ".8"
+  },
+  "element:controls": {
+    "background": {
+      "value": "color-mix(in srgb, rgb(66,66,66) 30%, transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-surface-variant)) 30%, transparent)"
+    },
+    "width": "100%",
+    "height": "50px",
+    "color": {
+      "value": "rgb(238,238,238)",
+      "var": "rgb(var(--v-theme-on-surface-variant))"
+    }
+  },
+  "modifier:hide-delimiter-background element:controls": {
+    "background": "none"
+  },
+  "modifier:vertical-delimiters element:controls": {
+    "width": "50px",
+    "height": "100%"
+  },
+  "element:controls__item": {
+    "margin": "0 8px"
+  },
+  "element:controls__item child:v-icon": {
+    "opacity": ".5"
+  },
+  "element:controls__item--active child:v-icon": {
+    "opacity": "1"
+  },
+  "element:progress": {
+    "margin": "0"
+  },
+  "figmaVariableCandidates": [
+    "--v-theme-on-surface-variant",
+    "--v-theme-surface-variant"
+  ],
+  "propDefaults": null
+}

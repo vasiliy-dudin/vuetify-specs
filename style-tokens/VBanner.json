@@ -1,0 +1,152 @@
+{
+  "$meta": {
+    "component": "VBanner",
+    "classBase": "v-banner",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "padding-inline": "16px 8px",
+    "border-color": {
+      "value": "rgba(0, 0, 0, 0.12)",
+      "var": "rgba(var(--v-border-color), var(--v-border-opacity))"
+    },
+    "border-style": "solid",
+    "border-width": "0 0 thin",
+    "width": "100%",
+    "padding-top": "16px",
+    "padding-bottom": "16px",
+    "font-size": ".875rem",
+    "line-height": "1.42857",
+    "box-shadow": {
+      "value": "0px 0px 0px 0px rgba(0, 0, 0, 0.3),0px 0px 0px 0px rgba(0, 0, 0, 0.15)",
+      "var": "0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-key-opacity, .3)),0px 0px 0px 0px rgba(var(--v-shadow-color), var(--v-shadow-ambient-opacity, .15))"
+    },
+    "--v-elevation-overlay": {
+      "value": "color-mix(in srgb, black 0%, transparent)",
+      "var": "color-mix(in srgb, var(--v-elevation-overlay-color) 0%, transparent)"
+    },
+    "background": {
+      "value": "rgb(251,249,249)",
+      "var": "rgb(var(--v-theme-surface))"
+    },
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.87 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%), transparent)"
+    },
+    "border-radius": "0"
+  },
+  "density:default child:v-banner-actions": {
+    "margin-bottom": "-8px",
+    "margin-top": "20px"
+  },
+  "density:default modifier:one-line": {
+    "padding-top": "10px",
+    "padding-bottom": "8px"
+  },
+  "density:default modifier:one-line child:v-banner-actions": {
+    "margin-bottom": "0"
+  },
+  "density:default modifier:two-line": {
+    "padding-top": "16px",
+    "padding-bottom": "16px"
+  },
+  "density:default modifier:three-line": {
+    "padding-top": "24px",
+    "padding-bottom": "16px"
+  },
+  "density:default modifier:two-line child:v-banner-actions": {
+    "margin-top": "20px"
+  },
+  "density:default modifier:three-line child:v-banner-actions": {
+    "margin-top": "20px"
+  },
+  "density:comfortable child:v-banner-actions": {
+    "margin-bottom": "-4px",
+    "margin-top": "16px"
+  },
+  "density:comfortable modifier:one-line": {
+    "padding-top": "4px",
+    "padding-bottom": "4px"
+  },
+  "density:comfortable modifier:one-line child:v-banner-actions": {
+    "margin-bottom": "0"
+  },
+  "density:comfortable modifier:two-line": {
+    "padding-top": "12px",
+    "padding-bottom": "12px"
+  },
+  "density:comfortable modifier:three-line": {
+    "padding-top": "20px",
+    "padding-bottom": "12px"
+  },
+  "density:comfortable modifier:two-line child:v-banner-actions": {
+    "margin-top": "16px"
+  },
+  "density:comfortable modifier:three-line child:v-banner-actions": {
+    "margin-top": "16px"
+  },
+  "density:compact child:v-banner-actions": {
+    "margin-bottom": "0",
+    "margin-top": "12px"
+  },
+  "density:compact modifier:one-line": {
+    "padding-top": "0",
+    "padding-bottom": "0"
+  },
+  "density:compact modifier:one-line child:v-banner-actions": {
+    "margin-bottom": "0"
+  },
+  "density:compact modifier:two-line": {
+    "padding-top": "8px",
+    "padding-bottom": "8px"
+  },
+  "density:compact modifier:three-line": {
+    "padding-top": "16px",
+    "padding-bottom": "8px"
+  },
+  "density:compact modifier:two-line child:v-banner-actions": {
+    "margin-top": "12px"
+  },
+  "density:compact modifier:three-line child:v-banner-actions": {
+    "margin-top": "12px"
+  },
+  "modifier:border": {
+    "box-shadow": "none",
+    "border-width": "thin"
+  },
+  "modifier:rounded": {
+    "border-radius": "4px"
+  },
+  "modifier:stacked child:v-banner-text": {
+    "padding-inline-end": "36px"
+  },
+  "modifier:two-line child:v-banner-actions": {
+    "margin-top": "20px"
+  },
+  "modifier:three-line child:v-banner-actions": {
+    "margin-top": "20px"
+  },
+  "element:prepend": {
+    "margin-inline-end": "24px"
+  },
+  "figmaVariableCandidates": [
+    "--v-border-color",
+    "--v-border-opacity",
+    "--v-elevation-overlay-color",
+    "--v-high-emphasis-opacity",
+    "--v-shadow-ambient-opacity",
+    "--v-shadow-color",
+    "--v-shadow-key-opacity",
+    "--v-theme-on-surface",
+    "--v-theme-surface"
+  ],
+  "propDefaults": {
+    "color": "primary"
+  }
+}

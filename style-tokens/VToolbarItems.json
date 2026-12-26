@@ -1,0 +1,20 @@
+{
+  "$meta": {
+    "component": "VToolbarItems",
+    "classBase": "v-toolbar-items",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "base": {
+    "height": "inherit"
+  },
+  "child:v-btn": {
+    "border-radius": "0"
+  },
+  "propDefaults": null
+}

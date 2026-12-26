@@ -1,0 +1,101 @@
+{
+  "$meta": {
+    "component": "VTextField",
+    "classBase": "v-text-field",
+    "vuetifyVersion": "4.4.2",
+    "cssSources": [
+      "node_modules\\.pnpm\\vuetify@4.4.2_vue@3.5.48\\node_modules\\vuetify\\dist\\vuetify.css"
+    ],
+    "themeSource": "options:C:\\Users\\dudin\\DevProjects\\lenta\\vuetify-specs\\vuetify-tokens.config.ts",
+    "blueprint": "md3",
+    "defaultTheme": "light"
+  },
+  "combined:v-autocomplete child:input": {
+    "width": "100%",
+    "padding-inline": "inherit"
+  },
+  "child:input": {
+    "color": "inherit",
+    "min-width": "0"
+  },
+  "child:input:invalid": {
+    "box-shadow": "none"
+  },
+  "child:v-field:not(.v-field--no-label,.v-field--active)/input pseudo:placeholder": {
+    "opacity": "0"
+  },
+  "combined:v-combobox child:input": {
+    "width": "100%",
+    "padding-inline": "inherit"
+  },
+  "modifier:prefixed child:v-field:not(.v-field--reverse)/v-field__input": {
+    "--v-field-padding-start": "6px"
+  },
+  "modifier:prefixed child:v-field.v-field--reverse/v-field__input": {
+    "--v-field-padding-end": "6px"
+  },
+  "modifier:suffixed child:v-field:not(.v-field--reverse)/v-field__input": {
+    "--v-field-padding-end": "0"
+  },
+  "modifier:suffixed child:v-field.v-field--reverse/v-field__input": {
+    "--v-field-padding-start": "0"
+  },
+  "state:focus child:input": {
+    "outline": "none"
+  },
+  "state:active child:input": {
+    "outline": "none"
+  },
+  "element:prefix": {
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.6 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-medium-emphasis-opacity) * 100%), transparent)"
+    },
+    "opacity": "0",
+    "min-height": {
+      "value": "max(56px, 1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom))",
+      "var": "max(var(--v-input-control-height, 56px), 1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom))"
+    },
+    "padding-top": {
+      "value": "calc(4px + 0)",
+      "var": "calc(var(--v-field-padding-top, 4px) + var(--v-input-padding-top, 0))"
+    },
+    "padding-bottom": {
+      "value": "6px",
+      "var": "var(--v-field-padding-bottom, 6px)"
+    }
+  },
+  "element:suffix": {
+    "color": {
+      "value": "color-mix(in srgb, rgb(52,50,49) calc(0.6 * 100%), transparent)",
+      "var": "color-mix(in srgb, rgb(var(--v-theme-on-surface)) calc(var(--v-medium-emphasis-opacity) * 100%), transparent)"
+    },
+    "opacity": "0",
+    "min-height": {
+      "value": "max(56px, 1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom))",
+      "var": "max(var(--v-input-control-height, 56px), 1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom))"
+    },
+    "padding-top": {
+      "value": "calc(4px + 0)",
+      "var": "calc(var(--v-field-padding-top, 4px) + var(--v-input-padding-top, 0))"
+    },
+    "padding-bottom": {
+      "value": "6px",
+      "var": "var(--v-field-padding-bottom, 6px)"
+    }
+  },
+  "usedInContexts": [
+    "v-autocomplete",
+    "v-combobox",
+    "v-field",
+    "v-select"
+  ],
+  "figmaVariableCandidates": [
+    "--v-disabled-opacity",
+    "--v-medium-emphasis-opacity",
+    "--v-theme-on-surface"
+  ],
+  "propDefaults": {
+    "variant": "outlined"
+  }
+}
