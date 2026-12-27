@@ -22,8 +22,9 @@ export function expandCases (scenario) {
   return [...cases].map(([key, axes]) => ({ key, axes }))
 }
 
-/** Returns the Vue props of a case: its axes plus what its state adds. */
+/** Returns the Vue props of a case: its axes, with virtual axes and the state replaced by the props they stand for. */
 export function caseProps (scenario, axes) {
-  const { state, ...props } = axes
-  return { ...props, ...scenario.states[state].props }
+  const { state, ...others } = axes
+  const props = Object.entries(others).map(([name, value]) => scenario.virtualAxes?.[name]?.[value] ?? { [name]: value })
+  return Object.assign({}, ...props, scenario.states[state].props)
 }

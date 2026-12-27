@@ -17,6 +17,8 @@ const NUMBER_TOLERANCES = {
   letterSpacing: 0.05,
   lineHeight: 0.05,
 }
+// Figma keeps icons and paddings on whole pixels, Vuetify computes them from the font size.
+const PART_TOLERANCE = 0.6
 const COLORS = ['fill', 'textColor']
 const TEXTS = ['fontFamily', 'textVisible']
 
@@ -46,6 +48,22 @@ function radiusDifferences ({ radius: expected, height }, { radius: actual }) {
   return isSame ? [] : [{ property: 'radius', expected: formatNumber(expected), actual: formatNumber(actual) }]
 }
 
+/** Checks the size, the vertical position and the distance to the nearest side edge: the text between them has a rounded width. */
+function isSamePart ([left, top, width, height], expectedWidth, [actualLeft, actualTop, actualPartWidth, actualHeight], actualWidth) {
+  const rightDistance = expectedWidth - left - width - (actualWidth - actualLeft - actualPartWidth)
+  const sideDistance = Math.min(Math.abs(left - actualLeft), Math.abs(rightDistance))
+  return [sideDistance, top - actualTop, width - actualPartWidth, height - actualHeight].every(value => Math.abs(value) <= PART_TOLERANCE)
+}
+
+function partDifferences (expected, actual, layerNames) {
+  const format = box => box ? box.map(formatNumber).join(' ') : 'none'
+  return Object.entries(layerNames).flatMap(([name, layerName]) => {
+    const [first, second] = [expected.parts[name], actual.parts[layerName] ?? null]
+    const isSame = first && second ? isSamePart(first, expected.width, second, actual.width) : first === second
+    return isSame ? [] : [{ property: `${name}: x y width height`, expected: format(first), actual: format(second) }]
+  })
+}
+
 function simpleDifference (property, expected, actual) {
   if (expected === null || expected === undefined || actual === undefined) return []
   if (COLORS.includes(property)) {
@@ -57,7 +75,7 @@ function simpleDifference (property, expected, actual) {
 }
 
 /** Returns the properties in which a Figma variant differs from Vuetify beyond the tolerance. */
-export function findDifferences (expected, actual, only) {
+export function findDifferences (expected, actual, { only, parts = {} }) {
   const isChecked = property => !only || only.includes(property)
   return [
     ...[...Object.keys(NUMBER_TOLERANCES), ...COLORS, ...TEXTS].filter(isChecked)
@@ -65,5 +83,6 @@ export function findDifferences (expected, actual, only) {
     ...(isChecked('radius') ? radiusDifferences(expected, actual) : []),
     ...(isChecked('strokes') ? strokeDifferences(expected.strokes, actual.strokes) : []),
     ...(isChecked('shadow') ? shadowDifferences(expected.shadow, actual.shadow) : []),
+    ...partDifferences(expected, actual, parts),
   ]
 }

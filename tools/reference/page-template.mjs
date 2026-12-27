@@ -19,8 +19,8 @@ const APP_TEMPLATE = `
 <v-app><v-card flat rounded="0"><div class="cases">
   <div v-for="item in cases" :key="item.key" class="case">
     <div class="case-label">{{ item.label }}</div>
-    <div :data-case="item.key" style="display: flex">
-      <component :is="component" v-bind="item.props">{{ slotText }}</component>
+    <div :data-case="item.key" :class="caseClass" style="display: flex">
+      <component :is="component" v-bind="item.props"><template v-if="slotText" #default>{{ slotText }}</template></component>
     </div>
   </div>
 </div></v-card></v-app>`
@@ -35,6 +35,7 @@ function pageData (scenario, cases) {
   return {
     component: scenario.component,
     slotText: scenario.slotText,
+    caseClass: scenario.caseClass,
     cases: cases.map(({ key, axes }) => ({
       key,
       label: Object.values(axes).join(' · '),

@@ -57,6 +57,7 @@ export function vuetifyValues (measured) {
     fill: measured.fill,
     strokes: strokes(measured),
     shadow: shadow(measured),
+    parts: measured.parts,
     ...textValues(measured),
   }
 }

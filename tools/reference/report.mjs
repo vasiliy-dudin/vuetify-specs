@@ -56,7 +56,7 @@ export function setReport ({ name, nodeId, results, missing, unknown, issues }) 
   const failed = new Set(results.filter(result => result.differences.length).map(result => JSON.stringify(result.axes)))
   const total = new Set(results.map(result => JSON.stringify(result.axes))).size
   return [
-    `## ${name} (${nodeId})`,
+    `## ${name}${nodeId ? ` (${nodeId})` : ''}`,
     `Variants without differences: ${total - failed.size} of ${total}.`,
     '### Differences', differencesTable(results),
     '### In Vuetify, missing in Figma', missing.length ? missing.map(item => `- ${item}`).join('\n') : 'None.',

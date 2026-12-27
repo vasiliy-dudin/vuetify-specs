@@ -2,7 +2,9 @@
  * Runs inside the page, so it must not use anything from outside its own body.
  * Reads geometry and computed styles of every case and samples the drawn fill from the screenshot.
  */
-export async function measureInPage ({ textSelector, screenshot, scale, fillInset }) {
+export async function measureInPage ({ textSelector, parts, screenshot, scale, fillInset }) {
+  // Far enough from the component to miss its shadow, and still inside the padding of the case.
+  const surfaceDistance = 12
   const image = new Image()
   image.src = `data:image/png;base64,${screenshot}`
   await image.decode()
@@ -41,6 +43,13 @@ export async function measureInPage ({ textSelector, screenshot, scale, fillInse
     }
   }
 
+  const measureParts = (root, box) => Object.fromEntries(Object.entries(parts).map(([name, selector]) => {
+    const node = root.querySelector(selector)
+    if (!node || !innerOpacity(node, root)) return [name, null]
+    const part = node.getBoundingClientRect()
+    return [name, [part.left - box.left, part.top - box.top, part.width, part.height]]
+  }))
+
   // VBtn draws its focus ring as the border of ::after.
   const measureRing = root => {
     const style = getComputedStyle(root, '::after')
@@ -64,9 +73,10 @@ export async function measureInPage ({ textSelector, screenshot, scale, fillInse
       ring: measureRing(root),
       shadow: style.boxShadow,
       opacity: Number(style.opacity),
-      surface: pixel(cell.getBoundingClientRect().left - 1, middle),
+      surface: pixel(cell.getBoundingClientRect().left - surfaceDistance, middle),
       fill: pixel(box.left + fillInset, middle),
       text: measureText(root, box),
+      parts: measureParts(root, box),
     }
   })
 }

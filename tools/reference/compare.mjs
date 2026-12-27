@@ -46,10 +46,11 @@ function compareSet (scenario, target, figmaSet, paints, vuetify) {
       unknown.push(caseKey(variant.axes))
       continue
     }
+    Object.assign(axes, target.fixedAxes)
     known.push(axes)
     for (const [theme, mode] of Object.entries(FIGMA_MODES)) {
       const measured = vuetify[theme].get(caseKey({ ...scenario.defaults, ...axes }))
-      const differences = findDifferences(vuetifyValues(measured), figmaValues(variant, paints, mode, measured.surface), target.only)
+      const differences = findDifferences(vuetifyValues(measured), figmaValues(variant, paints, mode, measured.surface), target)
       results.push({ theme, axes, differences })
     }
   }
@@ -61,14 +62,24 @@ function readVuetify (folder) {
   return Object.fromEntries(Object.entries(measured).map(([theme, cases]) => [theme, new Map(cases.map(item => [item.key, item]))]))
 }
 
+/** Restores the variants that figma-measure.js packed. */
+function unpackFigma ({ paints, pool, sets }) {
+  const unpackVariant = axisNames => ([values, width, height, layers, text, parts]) => {
+    const axisValues = values.split('|')
+    const axes = Object.fromEntries(axisNames.map((name, index) => [name, axisValues[index]]))
+    return { axes, width, height, layers: layers.map(index => pool[index]), text: pool[text], parts: pool[parts] }
+  }
+  return { paints, sets: sets.map(set => ({ ...set, variants: set.variants.map(unpackVariant(set.axisNames)) })) }
+}
+
 async function main (scenarioName, figmaFile) {
   if (!figmaFile) throw new Error('Usage: node tools/reference/compare.mjs <scenario> <file with the output of figma-measure.js>')
   const scenario = await loadScenario(scenarioName)
   const folder = outputFolder(scenarioName)
   const vuetify = readVuetify(folder)
-  const figma = JSON.parse(readFileSync(figmaFile, 'utf8'))
+  const figma = unpackFigma(JSON.parse(readFileSync(figmaFile, 'utf8')))
   const reports = scenario.figma.flatMap(target => {
-    const figmaSet = figma.sets.find(set => set.nodeId === target.nodeId)
+    const figmaSet = figma.sets.find(set => target.nodeId ? set.nodeId === target.nodeId : set.name === target.name)
     return figmaSet ? [setReport(compareSet(scenario, target, figmaSet, figma.paints, vuetify))] : []
   })
   if (!reports.length) throw new Error('None of the component sets of the scenario is in the Figma file output.')
