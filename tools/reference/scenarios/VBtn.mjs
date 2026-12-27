@@ -30,6 +30,8 @@ export default {
   caseWidth: 220,
   textSelector: '.v-btn__content',
   parts: { prepend: '.v-btn__prepend .v-icon', append: '.v-btn__append .v-icon', loader: '.v-progress-circular' },
+  // The loader spins, so pixels.mjs masks it; its size and colour are compared by compare.mjs.
+  animatedParts: ['loader'],
   defaults: { color: 'primary', variant: 'elevated', size: 'default', density: 'default', stacked: 'false', icons: 'none', state: 'default' },
   virtualAxes: {
     stacked: { false: {}, true: { stacked: true } },
@@ -47,6 +49,8 @@ export default {
     {
       name: 'Button NEW',
       nodeId: '14986:4506',
+      // REST renders a node in its own mode only, so Dark is read from a frame of instances in Dark mode next to the set.
+      frames: { dark: '15753:29608' },
       matrix: 0,
       parts: PARTS,
       axes: COLOR_AXES,
@@ -60,6 +64,7 @@ export default {
       axes: { Size: { axis: 'size' }, Density: { axis: 'density' }, Stacked: { axis: 'stacked' } },
       // The base owns layout only; its parent sets colours, radius and shadow.
       only: LAYOUT_PROPERTIES,
+      pixels: false,
     },
     // Icons are off by default, so they are measured on temporary frames with instances.
     ...[['icons on both sides', 2, 'both'], ['stacked with an icon', 3, 'before']].map(([title, matrix, icons]) => ({
@@ -69,6 +74,7 @@ export default {
       axes: { Size: { axis: 'size' }, Density: { axis: 'density' }, Stacked: { axis: 'stacked' } },
       fixedAxes: { icons },
       only: LAYOUT_PROPERTIES,
+      pixels: false,
     })),
   ],
 }

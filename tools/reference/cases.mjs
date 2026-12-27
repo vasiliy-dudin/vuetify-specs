@@ -28,3 +28,15 @@ export function caseProps (scenario, axes) {
   const props = Object.entries(others).map(([name, value]) => scenario.virtualAxes?.[name]?.[value] ?? { [name]: value })
   return Object.assign({}, ...props, scenario.states[state].props)
 }
+
+/** Translates Figma variant properties to scenario axes. Returns null when a value has no Vuetify counterpart. */
+export function toScenarioAxes (variantAxes, mapping) {
+  const axes = {}
+  for (const [property, value] of Object.entries(variantAxes)) {
+    const { axis, values } = mapping[property] ?? {}
+    const translated = values ? values[value] : value
+    if (!axis || translated === undefined) return null
+    axes[axis] = translated
+  }
+  return axes
+}

@@ -11,6 +11,8 @@ const BROWSER_PATHS = [
 ]
 const START_ATTEMPTS = 100
 const START_INTERVAL_MS = 100
+// No single browser command may take longer: a crashed or stuck page must end the run with a message, not hang it.
+const COMMAND_TIMEOUT_MS = 180_000
 const FLAGS = [
   '--headless=new',
   '--disable-gpu',
@@ -42,16 +44,25 @@ async function findPageSocket (profile) {
 function openSession (socket) {
   const pending = new Map()
   let lastId = 0
-  socket.addEventListener('message', ({ data }) => {
-    const { id, result, error } = JSON.parse(data)
+  const settle = (id, settleRequest) => {
     const request = pending.get(id)
     if (!request) return
     pending.delete(id)
-    error ? request.reject(new Error(`Browser: ${request.method}: ${error.message}`)) : request.resolve(result)
+    clearTimeout(request.timer)
+    settleRequest(request)
+  }
+  socket.addEventListener('message', ({ data }) => {
+    const { id, result, error } = JSON.parse(data)
+    settle(id, request => error ? request.reject(new Error(`Browser: ${request.method}: ${error.message}`)) : request.resolve(result))
+  })
+  // Without this a closed connection would leave every waiting command unanswered for ever.
+  socket.addEventListener('close', () => {
+    for (const id of [...pending.keys()]) settle(id, request => request.reject(new Error(`Browser: connection closed during ${request.method}.`)))
   })
   return (method, params = {}) => new Promise((resolve, reject) => {
     const id = ++lastId
-    pending.set(id, { method, resolve, reject })
+    const timer = setTimeout(() => settle(id, request => request.reject(new Error(`Browser: ${method} took longer than ${COMMAND_TIMEOUT_MS / 1000} s.`))), COMMAND_TIMEOUT_MS)
+    pending.set(id, { method, resolve, reject, timer })
     socket.send(JSON.stringify({ id, method, params }))
   })
 }
@@ -71,6 +82,9 @@ export async function withBrowser (task) {
   if (!executable) throw new Error('Browser: Chrome or Edge not found. Set CHROME_PATH.')
   const profile = mkdtempSync(join(tmpdir(), 'vuetify-reference-'))
   const process = spawn(executable, [...FLAGS, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' })
+  // If the script exits early, for example at its time limit, the browser must not be left running.
+  const killOnExit = () => process.kill()
+  globalThis.process.once('exit', killOnExit)
   try {
     const socket = new WebSocket(await findPageSocket(profile))
     await new Promise((resolve, reject) => {
@@ -79,6 +93,7 @@ export async function withBrowser (task) {
     })
     return await task(openSession(socket))
   } finally {
+    globalThis.process.off('exit', killOnExit)
     await stop(process, profile)
   }
 }

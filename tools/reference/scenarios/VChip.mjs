@@ -29,9 +29,10 @@ export default {
     { color: COLORS, variant: VARIANTS, state: ['focus'] },
   ],
   figma: [
-    { name: 'Chip NEW', nodeId: '15001:20323', matrix: 0, axes: CHIP_AXES },
+    // REST renders a node in its own mode only, so Dark is read from a frame of instances in Dark mode next to the set.
+    { name: 'Chip NEW', nodeId: '15001:20323', frames: { dark: '15753:11172' }, matrix: 0, axes: CHIP_AXES },
     // The variant sets the colours, so only the layout of the base is compared.
-    { name: 'base', nodeId: '15000:13094', matrix: 1, axes: { Size: { axis: 'size' }, Density: { axis: 'density' } }, only: LAYOUT_PROPERTIES },
+    { name: 'base', nodeId: '15000:13094', matrix: 1, axes: { Size: { axis: 'size' }, Density: { axis: 'density' } }, only: LAYOUT_PROPERTIES, pixels: false },
     // Focus is a switch of the Default state in Figma, so it is measured on a temporary frame with instances.
     { name: 'Chip NEW, focus on', matrix: 2, axes: CHIP_AXES, fixedAxes: { state: 'focus' } },
   ],

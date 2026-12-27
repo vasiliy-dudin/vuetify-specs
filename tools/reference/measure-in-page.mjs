@@ -31,6 +31,7 @@ export async function measureInPage ({ textSelector, parts, screenshot, scale, f
     const style = getComputedStyle(node)
     const text = textBox(node)
     return {
+      box: [text.left - box.left, text.top - box.top, text.width, text.height],
       left: text.left - box.left,
       centerY: (text.top + text.bottom) / 2 - box.top,
       fontFamily: style.fontFamily,
@@ -65,6 +66,8 @@ export async function measureInPage ({ textSelector, parts, screenshot, scale, f
     const middle = box.top + scrollY + box.height / 2
     return {
       key: cell.dataset.case,
+      pageLeft: box.left + scrollX,
+      pageTop: box.top + scrollY,
       width: box.width,
       height: box.height,
       radius: style.borderTopLeftRadius,

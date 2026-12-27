@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { caseKey } from './cases.mjs'
+import { caseKey, toScenarioAxes } from './cases.mjs'
 import { findDifferences } from './differences.mjs'
 import { figmaValues } from './figma-values.mjs'
 import { loadScenario, outputFolder } from './paths.mjs'
@@ -8,18 +8,6 @@ import { setReport } from './report.mjs'
 import { vuetifyValues } from './vuetify-values.mjs'
 
 const FIGMA_MODES = { light: 'Light', dark: 'Dark' }
-
-/** Translates Figma variant properties to scenario axes. Returns null when a value has no Vuetify counterpart. */
-function toScenarioAxes (variantAxes, mapping) {
-  const axes = {}
-  for (const [property, value] of Object.entries(variantAxes)) {
-    const { axis, values } = mapping[property] ?? {}
-    const translated = values ? values[value] : value
-    if (!axis || translated === undefined) return null
-    axes[axis] = translated
-  }
-  return axes
-}
 
 /** Lists axis values, then single combinations, that exist in the matrix and not in Figma. */
 function findMissing (matrix, foundAxes) {

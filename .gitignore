@@ -1,3 +1,5 @@
 /node_modules
 # Rebuilt by pnpm extract
 /generated
+# Figma token for tools/reference, never committed
+/.env
