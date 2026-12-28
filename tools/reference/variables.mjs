@@ -95,7 +95,8 @@ function targetReport (target, document, context) {
     .filter(({ axes }) => context.paints.light.has(caseKey({ ...context.scenario.defaults, ...axes })))
   const found = compared.flatMap(({ variant, axes }) => checkVariant(variant, axes, { ...context, target }))
   const reasons = { ...context.scenario.acceptedVariables, ...target.acceptedVariables }
-  const reasonOf = ({ place, variable, problem }) => problem === 'opacity' ? reasons[`${place}: ${variable}`] : undefined
+  // A colour that Vuetify does not draw is accepted only by its own list, so that a wrong colour is not hidden by a reason about opacity.
+  const reasonOf = ({ place, variable, problem }) => (problem === 'opacity' ? reasons : context.scenario.figmaOnlyVariables)?.[`${place}: ${variable}`]
   const findings = found.filter(finding => !reasonOf(finding))
   const accepted = [...new Set(found.filter(reasonOf).map(finding => `- ${finding.place}: ${finding.variable}. ${reasonOf(finding)}`))]
   const failed = new Set(findings.map(({ axes }) => JSON.stringify(axes)))
@@ -104,7 +105,7 @@ function targetReport (target, document, context) {
     `## ${target.name} (${idOf(target)})`,
     `Variants whose variables mean the same as in Vuetify: ${compared.length - failed.size} of ${compared.length}.`,
     ...(rows.length ? [table(['Place in Figma', 'Variable', 'Wrong', 'Vuetify draws', 'Theme', 'Where', 'Variants'], rows)] : []),
-    ...(accepted.length ? [`Right role, but Vuetify writes the opacity as a number, accepted:\n${accepted.join('\n')}`] : []),
+    ...(accepted.length ? [`Accepted, with the reason from the scenario:\n${accepted.join('\n')}`] : []),
   ].join('\n\n')
 }
 

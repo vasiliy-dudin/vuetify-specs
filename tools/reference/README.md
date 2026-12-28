@@ -139,6 +139,7 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 | `props` | Optional props that every case gets, such as a fixed `modelValue` |
 | `parts` | Selectors of inner parts to measure: icons, loader |
 | `notChecked` | Optional parts of selectors, `prop:<name>`, `prop:<name>=<value>` or `state:<a>+<b>` that no case draws, each with its reason, for `coverage.mjs`: `{ '.v-chip--label': 'why' }`. `not built: …` marks what the kit lacks |
+| `figmaOnlyVariables` | Colours that only Figma draws, because it has no other way to get the look, each with its reason, for `variables.mjs`: `{ 'fill of Label on border: schemes/surface': 'why' }`. Another variable in the same place is still reported |
 | `virtualAxes` | Axes that stand for several props, or for a prop that Figma writes as text |
 | `states` | For each state: `props` to add, or `pseudo` classes to switch on |
 | `matrices` | Axis values to combine. Several small matrices instead of one full product |

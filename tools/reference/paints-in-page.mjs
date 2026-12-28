@@ -27,13 +27,19 @@ export function collectPaintsInPage ({ rootSelector }) {
     const paints = [...boxPaints(style), ...(isGlyph ? [{ kind: 'content', color: style.color }] : [])]
     return paints.map(paint => ({ ...paint, opacity: Number(style.opacity), source: name }))
   }
+  // A placeholder has no box or text node of its own; Vuetify hides it with opacity 0 while the label covers it.
+  const placeholderPaints = node => {
+    if (!node.placeholder || node.value) return []
+    const style = getComputedStyle(node, '::placeholder')
+    return [{ kind: 'content', color: style.color, opacity: Number(style.opacity), source: '::placeholder' }]
+  }
   const shapePaints = (node, style) => [['line', style.stroke], ['content', style.fill]].filter(([, color]) => color !== 'none').map(([kind, color]) => ({ kind, color }))
   const elementPaints = (node, style) => {
     const { width, height } = node.getBoundingClientRect()
     if (style.visibility === 'hidden' || (!width && !height)) return []
     if (node.matches(SHAPES)) return shapePaints(node, style)
     const boxes = width && height ? boxPaints(style) : boxPaints(style).filter(paint => paint.kind === 'line')
-    return [...boxes, ...(hasText(node) ? [{ kind: 'content', color: style.color }] : []), ...pseudoPaints(node, '::before'), ...pseudoPaints(node, '::after')]
+    return [...boxes, ...(hasText(node) ? [{ kind: 'content', color: style.color }] : []), ...placeholderPaints(node), ...pseudoPaints(node, '::before'), ...pseudoPaints(node, '::after')]
   }
 
   const collect = (node, parentOpacity) => {
