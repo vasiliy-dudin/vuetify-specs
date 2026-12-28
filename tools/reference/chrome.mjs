@@ -36,7 +36,9 @@ async function findPageSocket (profile) {
   const portFile = join(profile, 'DevToolsActivePort')
   const port = await waitFor(() => existsSync(portFile) && readFileSync(portFile, 'utf8').split('\n')[0], 'debugging port')
   return waitFor(async () => {
-    const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()
+    // The browser writes its port before it answers on it, longer so when several browsers start at once: waitFor asks again.
+    const response = await fetch(`http://127.0.0.1:${port}/json/list`).catch(() => null)
+    const targets = response ? await response.json() : []
     return targets.find(target => target.type === 'page')?.webSocketDebuggerUrl
   }, 'page')
 }
@@ -73,7 +75,12 @@ async function stop (process, profile) {
     process.kill()
     await exited
   }
-  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: START_INTERVAL_MS })
+  // Windows can hold files of the closed browser for a while. A folder left in the temporary folder must not cost the result.
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: START_INTERVAL_MS })
+  } catch (error) {
+    console.error(`Browser: could not remove the temporary profile ${profile}: ${error.code}`)
+  }
 }
 
 /** Starts a headless browser with an empty temporary profile, runs the task and always closes the browser. */

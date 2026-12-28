@@ -18,6 +18,8 @@ const MAX_RETRY_AFTER_S = 60
 const RETRY_DELAY_MS = 2_000
 // Images are stored by Figma on a CDN, so several downloads at once are safe and much faster than one by one.
 const PARALLEL_DOWNLOADS = 8
+// Figma renders a batch in 5–10 s; a few batches at once keep a set of 250 variants under a minute.
+const PARALLEL_BATCHES = 4
 const HTTP_STATUS_HINTS = {
   400: 'Figma rejected the request: check the node IDs of the scenario.',
   403: 'Figma refused access: the token is wrong, expired, or lacks the scope file_content:read.',
@@ -82,14 +84,18 @@ export async function getPages () {
   return document.children.map(({ id, name }) => ({ id, name: name.trim() }))
 }
 
+async function batchUrls (ids, scale) {
+  const query = `ids=${encodeURIComponent(ids.join(','))}&scale=${scale}&format=png&use_absolute_bounds=true`
+  const { err, images } = await (await request(`${API}/images/${fileKey()}?${query}`)).json()
+  if (err) throw new Error(`Figma could not render images: ${err}`)
+  return images
+}
+
 async function imageUrls (ids, scale) {
+  const batches = Array.from({ length: Math.ceil(ids.length / IDS_PER_REQUEST) }, (_, index) => ids.slice(index * IDS_PER_REQUEST, (index + 1) * IDS_PER_REQUEST))
   const urls = {}
-  for (let start = 0; start < ids.length; start += IDS_PER_REQUEST) {
-    const batch = ids.slice(start, start + IDS_PER_REQUEST)
-    const query = `ids=${encodeURIComponent(batch.join(','))}&scale=${scale}&format=png&use_absolute_bounds=true`
-    const { err, images } = await (await request(`${API}/images/${fileKey()}?${query}`)).json()
-    if (err) throw new Error(`Figma could not render images: ${err}`)
-    Object.assign(urls, images)
+  for (let start = 0; start < batches.length; start += PARALLEL_BATCHES) {
+    Object.assign(urls, ...await Promise.all(batches.slice(start, start + PARALLEL_BATCHES).map(batch => batchUrls(batch, scale))))
   }
   return urls
 }
