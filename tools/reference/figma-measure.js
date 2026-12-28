@@ -159,7 +159,8 @@ async function describeVariant (variant) {
     width: variant.width,
     height: variant.height,
     layers: [{ ...rootLayer, overlays }, ...innerLayers],
-    text: await describeText(findVisible(variant, 'TEXT') ?? findVisible(variant, 'VECTOR'), variant, surface[surface.length - 1]),
+    // A boolean operation is drawn with its own fill, not with the fills of its children, so an icon wrapped in one takes that colour.
+    text: await describeText(findVisible(variant, 'TEXT') ?? findVisible(variant, 'BOOLEAN_OPERATION') ?? findVisible(variant, 'VECTOR'), variant, surface[surface.length - 1]),
     parts: describeParts(variant),
   }
 }

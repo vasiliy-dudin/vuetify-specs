@@ -2,7 +2,7 @@
  * Runs inside the page, so it must not use anything from outside its own body.
  * Reads geometry and computed styles of every case and samples the drawn fill from the screenshot.
  */
-export async function measureInPage ({ textSelector, parts, screenshot, scale, fillInset }) {
+export async function measureInPage ({ rootSelector, textSelector, parts, screenshot, scale, fillInset }) {
   // Far enough from the component to miss its shadow, and still inside the padding of the case.
   const surfaceDistance = 12
   const image = new Image()
@@ -30,6 +30,8 @@ export async function measureInPage ({ textSelector, parts, screenshot, scale, f
     if (!opacity) return null
     const style = getComputedStyle(node)
     const text = textBox(node)
+    // An empty element, such as the content of a progress circle without a slot, holds no text.
+    if (!text.width || !text.height) return null
     return {
       box: [text.left - box.left, text.top - box.top, text.width, text.height],
       left: text.left - box.left,
@@ -60,7 +62,7 @@ export async function measureInPage ({ textSelector, parts, screenshot, scale, f
   }
 
   return [...document.querySelectorAll('[data-case]')].map(cell => {
-    const root = cell.firstElementChild
+    const root = rootSelector ? cell.querySelector(rootSelector) : cell.firstElementChild
     const box = root.getBoundingClientRect()
     const style = getComputedStyle(root)
     const middle = box.top + scrollY + box.height / 2

@@ -22,11 +22,11 @@ export function expandCases (scenario) {
   return [...cases].map(([key, axes]) => ({ key, axes }))
 }
 
-/** Returns the Vue props of a case: its axes, with virtual axes and the state replaced by the props they stand for. */
+/** Returns the Vue props of a case: the fixed props of the scenario, then its axes, with virtual axes and the state replaced by the props they stand for. */
 export function caseProps (scenario, axes) {
   const { state, ...others } = axes
   const props = Object.entries(others).map(([name, value]) => scenario.virtualAxes?.[name]?.[value] ?? { [name]: value })
-  return Object.assign({}, ...props, scenario.states[state].props)
+  return Object.assign({}, scenario.props, ...props, scenario.states[state].props)
 }
 
 /** Translates Figma variant properties to scenario axes. Returns null when a value has no Vuetify counterpart. */

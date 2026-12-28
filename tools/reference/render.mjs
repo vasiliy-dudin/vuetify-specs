@@ -29,7 +29,7 @@ async function forceStates (send, scenario, cases) {
   for (const { key, axes } of cases) {
     const forcedPseudoClasses = scenario.states[axes.state].pseudo
     if (!forcedPseudoClasses) continue
-    const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: `[data-case="${key}"] > *` })
+    const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: `[data-case="${key}"] ${scenario.rootSelector ?? '> *'}` })
     await send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses })
   }
 }
@@ -43,7 +43,7 @@ async function renderTheme (send, scenario, cases, folder, theme) {
   await forceStates(send, scenario, cases)
   const { data: screenshot } = await send('Page.captureScreenshot', { format: 'png' })
   writeFileSync(join(folder, `${theme}.png`), Buffer.from(screenshot, 'base64'))
-  const options = { textSelector: scenario.textSelector, parts: scenario.parts ?? {}, screenshot, scale: SCALE, fillInset: FILL_INSET }
+  const options = { rootSelector: scenario.rootSelector, textSelector: scenario.textSelector, parts: scenario.parts ?? {}, screenshot, scale: SCALE, fillInset: FILL_INSET }
   return evaluate(send, `(${measureInPage})(${JSON.stringify(options)})`)
 }
 

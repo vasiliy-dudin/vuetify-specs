@@ -12,7 +12,7 @@ Needs Node 22 or newer, Chrome or Edge (another path: `CHROME_PATH`), and these 
    node tools/reference/render.mjs VBtn
    ```
 
-2. Measure Figma: put the node IDs from `figma` of the scenario into `NODE_IDS` and the layer names of `parts` into `PART_NAMES` in the text of `figma-measure.js` and run it with the Figma tool `use_figma`. All sets must be on one page. The output is limited to 64 KB, so measure large sets one by one. Save the output to a file. Claude Code saves long outputs itself and shows the path.
+2. Measure Figma: put the node IDs from `figma` of the scenario into `NODE_IDS` and the layer names of `parts` into `PART_NAMES` in the text of `figma-measure.js` and run it with the Figma tool `use_figma`. All sets must be on one page. The output is limited to 64 KB, so measure large sets one by one. Save the output with `node tools/reference/save-figma-output.mjs <file>`: it takes the latest output of this script from the newest Claude Code session transcript (`~/.claude/projects`), so the output is never retyped. A second argument names another transcript.
 3. Compare:
 
    ```powershell
@@ -57,13 +57,16 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 | Field | Meaning |
 |---|---|
 | `component`, `slotText`, `textSelector` | Vuetify component, its text and the element that holds the text |
+| `rootSelector` | Optional element to measure and to put in a state, when the component wraps it, such as `.v-btn` inside VFab |
 | `caseClass` | Optional class of the element around the component, for styles that a parent gives, such as `v-chip-group` |
 | `defaults` | Value of every axis when a matrix does not list it |
+| `props` | Optional props that every case gets, such as a fixed `modelValue` |
 | `parts` | Selectors of inner parts to measure: icons, loader |
 | `virtualAxes` | Axes that stand for several props, or for a prop that Figma writes as text |
 | `states` | For each state: `props` to add, or `pseudo` classes to switch on |
 | `matrices` | Axis values to combine. Several small matrices instead of one full product |
 | `figma` | Component sets: node ID, matrix, and how Figma properties map to axes. `only` limits the compared properties, `parts` maps part names to Figma layer names. A target without a node ID is found by the name of its frame |
+| `variants` of a `figma` target | Optional Figma property values that pick the variants of the target, such as `{ Extended: 'True' }`, when two targets share one set |
 | `frames` of a `figma` target | Frames of instances for the pixel comparison, `{ light, dark }`, see "Pixel comparison" |
 
 An axis is passed to the component as a prop with the same name; `state` is the exception.

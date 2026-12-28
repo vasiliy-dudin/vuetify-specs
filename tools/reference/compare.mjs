@@ -24,11 +24,14 @@ function findMissing (matrix, foundAxes) {
   return missing
 }
 
+// A target may take only some variants of a set, such as one value of Extended; the others belong to another target.
+const belongsToTarget = (variantAxes, target) => Object.entries(target.variants ?? {}).every(([property, value]) => variantAxes[property] === value)
+
 function compareSet (scenario, target, figmaSet, paints, vuetify) {
   const known = []
   const unknown = []
   const results = []
-  for (const variant of figmaSet.variants) {
+  for (const variant of figmaSet.variants.filter(item => belongsToTarget(item.axes, target))) {
     const axes = toScenarioAxes(variant.axes, target.axes)
     if (!axes) {
       unknown.push(caseKey(variant.axes))
