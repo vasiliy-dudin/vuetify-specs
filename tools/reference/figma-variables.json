@@ -1,5 +1,5 @@
 {
- "tokensHash": "ab84fb3d93fab994ac668aca2e4c78b6c538ef6ba380823bbdcc79e9ebe9c3d3",
+ "tokensHash": "fabf9861ade1e373973c73b43f865559c07971c92664f970dd7a3c2f5f437e40",
  "modes": {
   "759:0": "Light",
   "759:1": "Dark"
@@ -780,6 +780,8 @@
   "VariableID:15722:29082": "states/on-warning/selected|255 255 255 0.12|84 31 0 0.12",
   "VariableID:15722:29083": "states/on-error/selected|255 247 247 0.12|73 0 21 0.12",
   "VariableID:15722:29267": "border/divider|52 50 49 0.1044|232 229 228 0.12",
-  "VariableID:15722:29268": "badge/text-default|240 241 243 0.87|27 28 29 1"
+  "VariableID:15722:29268": "badge/text-default|240 241 243 0.87|27 28 29 1",
+  "VariableID:15808:47946": "states/default/disabled|52 50 49 0.12|232 229 228 0.12",
+  "VariableID:15808:47947": "input/value|52 50 49 0.7569|232 229 228 1"
  }
 }
