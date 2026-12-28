@@ -2,12 +2,15 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { caseKey, toScenarioAxes } from './cases.mjs'
 import { findDifferences } from './differences.mjs'
+import { readFigma } from './figma-json.mjs'
 import { figmaValues } from './figma-values.mjs'
 import { loadScenario, outputFolder } from './paths.mjs'
+import { readRendered } from './rendered.mjs'
 import { setReport } from './report.mjs'
 import { vuetifyValues } from './vuetify-values.mjs'
 
 const FIGMA_MODES = { light: 'Light', dark: 'Dark' }
+const NODE_ID = /^\d+:\d+$/
 
 /** Lists axis values, then single combinations, that exist in the matrix and not in Figma. */
 function findMissing (matrix, foundAxes) {
@@ -48,11 +51,6 @@ function compareSet (scenario, target, figmaSet, paints, vuetify) {
   return { ...target, results, unknown, issues: figmaSet.issues, missing: findMissing(scenario.matrices[target.matrix], known) }
 }
 
-function readVuetify (folder) {
-  const measured = JSON.parse(readFileSync(join(folder, 'vuetify.json'), 'utf8'))
-  return Object.fromEntries(Object.entries(measured).map(([theme, cases]) => [theme, new Map(cases.map(item => [item.key, item]))]))
-}
-
 /** Restores the variants that figma-measure.js packed. */
 function unpackFigma ({ paints, pool, sets }) {
   const unpackVariant = axisNames => ([values, width, height, layers, text, parts]) => {
@@ -71,12 +69,20 @@ function unmeasuredSection (targets) {
   return ['## Not measured', '', `${targets.length} of the scenario's targets are not in the Figma output, so they are not checked:`, '', ...lines].join('\n')
 }
 
-async function main (scenarioName, figmaFile) {
-  if (!figmaFile) throw new Error('Usage: node tools/reference/compare.mjs <scenario> <file with the output of figma-measure.js>')
+/** Reads the sets of the scenario and the given frames through REST, or a saved output of figma-measure.js. */
+async function loadFigma (scenario, source) {
+  if (source.length && !source.every(item => NODE_ID.test(item))) return unpackFigma(JSON.parse(readFileSync(source[0], 'utf8')))
+  const setIds = scenario.figma.map(target => target.nodeId).filter(Boolean)
+  const partNames = scenario.figma.flatMap(target => Object.values(target.parts ?? {}))
+  return readFigma([...new Set([...setIds, ...source])], [...new Set(partNames)])
+}
+
+async function main (scenarioName, ...source) {
+  if (!scenarioName) throw new Error('Usage: node tools/reference/compare.mjs <scenario> [IDs of frames with instances | file with the output of figma-measure.js]')
   const scenario = await loadScenario(scenarioName)
   const folder = outputFolder(scenarioName)
-  const vuetify = readVuetify(folder)
-  const figma = unpackFigma(JSON.parse(readFileSync(figmaFile, 'utf8')))
+  const vuetify = readRendered(scenarioName)
+  const figma = await loadFigma(scenario, source)
   const findSet = target => figma.sets.find(set => target.nodeId ? set.nodeId === target.nodeId : set.name === target.name)
   const measured = scenario.figma.filter(findSet)
   const unmeasured = scenario.figma.filter(target => !findSet(target))
@@ -90,5 +96,6 @@ async function main (scenarioName, figmaFile) {
 
 main(...process.argv.slice(2)).catch(error => {
   console.error(error.message)
-  process.exit(1)
+  // process.exit during a network request crashes Node on Windows.
+  process.exitCode = 1
 })
