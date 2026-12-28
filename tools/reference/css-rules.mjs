@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import postcss from 'postcss'
+import { createElevationNamer } from './elevation.mjs'
 import { VUETIFY_PACKAGE } from './paths.mjs'
 
 // A list of what to leave out, not of what to keep: an unknown property then shows up instead of getting lost.
@@ -33,13 +34,15 @@ function componentsIn (selector) {
  */
 export function readRules (component) {
   const classBase = classOf(component)
+  const elevationOf = createElevationNamer()
+  const describe = ({ prop, value }) => prop === 'box-shadow' && elevationOf(value) ? `${prop}: ${value} [= ${elevationOf(value)}]` : `${prop}: ${value}`
   const own = []
   const fromParents = []
   postcss.parse(readFileSync(join(VUETIFY_PACKAGE, 'dist/vuetify.css'), 'utf8')).walkRules(rule => {
     if (rule.parent.type === 'atrule' && rule.parent.name.endsWith('keyframes')) return
     const atRules = atRulesOf(rule)
     if (OTHER_ENVIRONMENT.test(atRules.map(({ name, params }) => `@${name} ${params}`).join(' '))) return
-    const style = rule.nodes.filter(node => node.type === 'decl' && !NOT_VISIBLE.test(node.prop)).map(({ prop, value }) => `${prop}: ${value}`)
+    const style = rule.nodes.filter(node => node.type === 'decl' && !NOT_VISIBLE.test(node.prop)).map(describe)
     if (!style.length) return
     for (const selector of rule.selectors) {
       const components = componentsIn(selector)

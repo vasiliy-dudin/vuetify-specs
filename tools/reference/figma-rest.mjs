@@ -76,6 +76,12 @@ export async function getNodes (ids) {
   return nodes
 }
 
+/** Returns the ID and the name of every page of the file. */
+export async function getPages () {
+  const { document } = await (await request(`${API}/files/${fileKey()}?depth=1`)).json()
+  return document.children.map(({ id, name }) => ({ id, name: name.trim() }))
+}
+
 async function imageUrls (ids, scale) {
   const urls = {}
   for (let start = 0; start < ids.length; start += IDS_PER_REQUEST) {

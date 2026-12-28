@@ -1,3 +1,5 @@
+import { findShadowProblem } from './elevation.mjs'
+
 const MAX_CHANNEL = 255
 const CHANNEL_TOLERANCE = 1
 const ALPHA_TOLERANCE = 0.01
@@ -32,10 +34,20 @@ function notCompared ({ fills = [], strokes = [], effects = [], blendMode = 'NOR
   ]
 }
 
-const hasUnboundShadow = ({ effects = [] }) => effects.some(effect => isShown(effect) && effect.type === 'DROP_SHADOW' && !effect.boundVariables?.color)
+/** Lists numbers of a layer that have variables in the kit but are typed by hand: radius, opacity and the font. */
+function typedNumbers ({ type, fills = [], strokes = [], cornerRadius, rectangleCornerRadii, opacity = 1, style, styles, boundVariables: bound = {} }) {
+  const isDrawn = [...fills, ...strokes].some(isShown)
+  const hasRadius = isDrawn && type !== 'ELLIPSE' && Boolean(cornerRadius || rectangleCornerRadii?.some(Boolean))
+  const hasTypedFont = type === 'TEXT' && style?.fontSize && !styles?.text && !bound.fontSize
+  return [
+    ...(hasRadius && !bound.rectangleCornerRadii && !bound.cornerRadius ? ['radius'] : []),
+    ...(opacity > 0 && opacity < 1 && !bound.opacity ? ['opacity'] : []),
+    ...(hasTypedFont ? ['font size'] : []),
+  ]
+}
 
-/** Counts problems in the variants of a set: unknown variables, outdated copies of colours, colours without a variable, looks that are not compared. */
-export function collectIssues (set, variants, { byId, modes }) {
+/** Counts problems in the variants of a set: unknown variables, old shadows, outdated copies of colours, colours without a variable, looks that are not compared. */
+export function collectIssues (set, variants, { byId, modes }, styles) {
   const issues = {}
   const addIssue = text => { issues[text] = (issues[text] ?? 0) + 1 }
   const walk = (node, parentMode) => {
@@ -51,7 +63,9 @@ export function collectIssues (set, variants, { byId, modes }) {
     }
     // The look of a hidden layer or of a mask is never drawn.
     if (isShown(node) && !node.isMask) {
-      if (hasUnboundShadow(node)) addIssue(`colour without variable in effects: ${node.name}`)
+      const shadowProblem = findShadowProblem(node, styles)
+      if (shadowProblem) addIssue(`${shadowProblem}: ${node.name}`)
+      for (const number of typedNumbers(node)) addIssue(`${number} without variable: ${node.name}`)
       for (const look of notCompared(node)) addIssue(`not compared, check by eye: ${look} on ${node.name}`)
     }
     for (const child of node.children ?? []) walk(child, mode)

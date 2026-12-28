@@ -1,5 +1,5 @@
 /** Describes a list of variants by the axis values they share, for example "state: disabled; 12 of 90". */
-function describeVariants (variants, allVariants) {
+export function describeVariants (variants, allVariants) {
   const parts = Object.keys(allVariants[0]).flatMap(axis => {
     const values = [...new Set(variants.map(axes => axes[axis]))]
     const allValues = new Set(allVariants.map(axes => axes[axis]))
@@ -38,7 +38,8 @@ function mergeThemes (groups) {
   return [...merged.values()]
 }
 
-function table (headers, rows) {
+/** Returns a Markdown table. */
+export function table (headers, rows) {
   return [headers, headers.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n')
 }
 

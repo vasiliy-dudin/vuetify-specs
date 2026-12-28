@@ -112,7 +112,8 @@ function describeParts (root, partNames) {
   }))
 }
 
-function variantAxes (node) {
+/** Returns the variant properties of a component or an instance. */
+export function variantAxes (node) {
   if (node.type === 'INSTANCE') {
     const properties = Object.entries(node.componentProperties ?? {}).filter(([, property]) => property.type === 'VARIANT')
     return Object.fromEntries(properties.map(([name, property]) => [name, property.value]))
@@ -138,12 +139,12 @@ function describeVariant (variant, partNames, paintTable) {
 /** Converts REST node trees to the measurement format of figma-measure.js. partNames are Figma layer names. */
 export function measureNodes (nodes, partNames, variables) {
   const paintTable = createPaintTable(variables)
-  const sets = Object.entries(nodes).map(([nodeId, { document }]) => {
+  const sets = Object.entries(nodes).map(([nodeId, { document, styles }]) => {
     const variants = ['COMPONENT_SET', 'FRAME'].includes(document.type) ? document.children : [document]
     return {
       nodeId,
       name: document.name,
-      issues: collectIssues(document, variants, variables),
+      issues: collectIssues(document, variants, variables, styles),
       variants: variants.map(variant => describeVariant(variant, partNames, paintTable)),
     }
   })
