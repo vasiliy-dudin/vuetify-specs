@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { caseKey, toScenarioAxes } from './cases.mjs'
+import { belongsToTarget, caseKey, toScenarioAxes } from './cases.mjs'
 import { findDifferences } from './differences.mjs'
 import { readFigma } from './figma-json.mjs'
 import { figmaValues } from './figma-values.mjs'
@@ -26,9 +26,6 @@ function findMissing (matrix, foundAxes) {
   if (foundAxes.length < expected) missing.push(`${expected - foundAxes.length} combinations of the existing values`)
   return missing
 }
-
-// A target may take only some variants of a set, such as one value of Extended; the others belong to another target.
-const belongsToTarget = (variantAxes, target) => Object.entries(target.variants ?? {}).every(([property, value]) => variantAxes[property] === value)
 
 function compareSet (scenario, target, figmaSet, paints, vuetify) {
   const known = []

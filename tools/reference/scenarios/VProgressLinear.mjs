@@ -16,6 +16,8 @@ export default {
   virtualAxes: { color: { none: {} }, type: TYPES },
   states: { default: {} },
   matrices: [{ color: COLORS, type: Object.keys(TYPES) }],
+  // Read by variables.mjs: the role is right and only the source of the opacity differs, each with its reason.
+  acceptedVariables: Object.fromEntries(['fill of Track: tonal/<color>', 'fill of Track: tonal/default', 'fill of Buffer: tonal/<color>', 'fill of Buffer: tonal/default'].map(place => [place, 'the colour at .12, a number in the CSS of VProgressLinear; tonal/* has the same value'])),
   notChecked: {
     '__wavy': 'shape="wavy" is not built: not the default of md3, not used in OSA',
     '__track': 'shape="wavy"',

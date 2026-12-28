@@ -45,10 +45,10 @@ function pageData (scenario, cases) {
   }
 }
 
-/** Returns a page that renders all cases with the md3 blueprint and one theme from the design tokens. */
-export async function buildPage (scenario, cases, themeName) {
+/** Returns a page that renders all cases with the md3 blueprint and one theme, from the design tokens unless themes are given. */
+export async function buildPage (scenario, cases, themeName, themes) {
   const { md3 } = await import(fileUrl(join(VUETIFY_PACKAGE, 'lib/blueprints/md3.js')))
-  const options = { blueprint: md3, theme: { defaultTheme: themeName, themes: await loadThemes() } }
+  const options = { blueprint: md3, theme: { defaultTheme: themeName, themes: themes ?? await loadThemes() } }
   return `<!doctype html>
 <html><head><meta charset="utf-8"><title>${scenario.component} ${themeName}</title>
 ${stylesheetTags()}

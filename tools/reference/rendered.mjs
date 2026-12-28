@@ -6,7 +6,7 @@ import { THEME_FILE, VUETIFY_PACKAGE, outputFolder } from './paths.mjs'
 
 const HASH_FILE = 'inputs.sha256'
 // VBtn.mjs holds the axes and states that the other scenarios import.
-const ENGINE_FILES = ['render.mjs', 'measure-in-page.mjs', 'page-template.mjs', 'theme.mjs', 'cases.mjs', 'scenarios/VBtn.mjs']
+const ENGINE_FILES = ['render.mjs', 'measure-in-page.mjs', 'page-template.mjs', 'page-session.mjs', 'theme.mjs', 'cases.mjs', 'scenarios/VBtn.mjs']
 
 /** Returns a hash of everything that the measurement of a scenario depends on: engine, scenario, theme, Vuetify version. */
 function hashInputs (scenarioName) {

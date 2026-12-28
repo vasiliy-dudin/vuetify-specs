@@ -24,6 +24,8 @@ export default {
     disabled: { props: { hideDetails: true, disabled: true } },
     error: { props: { error: true, errorMessages: ['Error text'] } },
   },
+  // Read by variables.mjs: the token groups of this component besides the common ones.
+  tokenGroups: ['input'],
   notChecked: {
     ':focus': 'removes the outline of the browser',
     ':active': 'removes the outline of the browser',

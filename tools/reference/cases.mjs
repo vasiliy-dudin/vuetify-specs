@@ -29,6 +29,10 @@ export function caseProps (scenario, axes) {
   return Object.assign({}, scenario.props, ...props, scenario.states[state].props)
 }
 
+// A target may take only some variants of a set, such as one value of Extended; the others belong to another target.
+/** Tells whether a variant of a Figma set is compared by this target. */
+export const belongsToTarget = (variantAxes, target) => Object.entries(target.variants ?? {}).every(([property, value]) => variantAxes[property] === value)
+
 /** Translates Figma variant properties to scenario axes. Returns null when a value has no Vuetify counterpart. */
 export function toScenarioAxes (variantAxes, mapping) {
   const axes = {}

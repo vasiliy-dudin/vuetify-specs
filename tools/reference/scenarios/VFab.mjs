@@ -1,4 +1,4 @@
-import { BUTTON_COLORS, BUTTON_COLOR_AXES, DENSITIES, NO_COLOR, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
+import { BUTTON_COLORS, BUTTON_COLOR_AXES, DENSITIES, LOADER_VARIABLES, NO_COLOR, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
 
 const { default: base, hover, disabled, loading } = buttonStates
 // VFab has no Active state: its prop active shows or hides the button.
@@ -32,6 +32,7 @@ export default {
     { size: SIZES, density: DENSITIES, extended: ['false'] },
     { size: SIZES, density: DENSITIES, extended: ['true'] },
   ],
+  acceptedVariables: LOADER_VARIABLES,
   figma: [
     {
       name: 'Fab',

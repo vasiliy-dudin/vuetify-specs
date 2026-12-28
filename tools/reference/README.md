@@ -32,7 +32,13 @@ Needs Node 22 or newer, Chrome or Edge (another path: `CHROME_PATH`), and these 
    node tools/reference/pixels.mjs VBtn
    ```
 
-Step 3 compares numbers and variable bindings in both modes; step 4 compares the drawn pictures. They catch different mistakes: run both.
+5. Check that the variables mean the same as in Vuetify:
+
+   ```powershell
+   node tools/reference/variables.mjs VBtn
+   ```
+
+Step 3 compares numbers and variable bindings in both modes; step 4 compares the drawn pictures; step 5 compares where the colours come from. They catch different mistakes: run all three. Equal colours in steps 3 and 4 do not prove that the right variable is bound.
 
 Before a component is built, `node tools/reference/spec.mjs VBtn` prints a draft of its spec sheet: `md3` defaults, also those set inside other components, props that change the look, the rules of `vuetify.css` for the component, what its code adds to them, the props and rules that parents give it, the theme values that these rules read, sources. See "Spec sheet" in the kit's docs 06.
 
@@ -64,6 +70,33 @@ REST gives the IDs of variables but not their names and values. They are in `fig
 ## Measuring with use_figma
 
 The way without a REST token. Put the node IDs from `figma` of the scenario into `NODE_IDS` and the layer names of `parts` into `PART_NAMES` in the text of `figma-measure.js` and run it with `use_figma`. All sets must be on one page. The output is limited to 64 KB, so measure large sets one by one. Save the output with `node tools/reference/save-figma-output.mjs <file>`: it takes the latest output of this script from the newest Claude Code session transcript (`~/.claude/projects`), so the output is never retyped. A second argument names another transcript. Then `node tools/reference/compare.mjs VBtn <file>`. On 2026-12-28 both ways gave the same report for 7 sets. This way costs the agent up to 57,000 characters per measurement instead of a report of 300 to 1,700, and does not name the looks that are not compared, so use it only when REST is unavailable.
+
+## Meaning of the variables
+
+`variables.mjs` renders the scenario in a marker theme (`marker-theme.mjs`): every colour role and every opacity gets a value of its own. The value of each Figma variable is computed in the same theme by the resolver of `lenta-cs-design-tokens`, from the formula of its token. Two variables that look the same in the real theme differ here, so a Figma layer matches only when its variable comes from the same role and the same opacity as the colour in Vuetify. It reads the real layers and never writes to Figma.
+
+The column "Wrong" of the report:
+
+| Value | Meaning | What to do |
+|---|---|---|
+| `colour` | another role, or a value that does not come from the theme | bind the variable of the column "Vuetify draws" |
+| `opacity` | the right role with an opacity from another source | bind the right variable or propose a token; when Vuetify writes the opacity as a number, add the place to `acceptedVariables` of the scenario with the reason |
+| `purpose` | the right value, but the variable is made for something else, such as `tonal/*` on a state layer (`variable-purpose.mjs`) | bind the variable with the same value and the right purpose |
+
+- `text/*` counts as `on-surface` with an opacity (decision D12 of the kit), so black in place of `on-surface` is not reported.
+- `tokenGroups` of a scenario names the token groups of the component itself, such as `input`. Other groups are reported.
+- `variablesOf` with `shownLayers` checks layers that a switch hides by default, such as Focus, without a temporary frame.
+- Targets with `pixels: false` are skipped: their parent sets the colours. Shadows are effect styles: see "Shadows and old styles".
+
+For a component without a scenario, `node tools/reference/bindings.mjs <node ID> [token group]` lists every bound variable by place and marks deleted variables, colours without a variable and wrong purposes. It does not know Vuetify: compare its list with the component by hand, or write the scenario.
+
+`compare.mjs` also reports a radius, an opacity or a font size that is typed and not bound.
+
+## Shadows and old styles
+
+A shadow in the kit is one of the effect styles `elevation/1`–`5`. `compare.mjs` and `bindings.mjs` report any other: a shadow without a style, or a style of the old scale such as `elevation-OLD/16`. The right level comes from Vuetify: `compare.mjs` compares it for a component with a scenario, and `spec.mjs` prints the level next to each `box-shadow` rule, such as `[= elevation/5]`. A rule alone can be overridden, so measure the level in the browser.
+
+`node tools/reference/audit.mjs [text]` checks every component of the file, also those without a scenario: shadows, deleted variables, colours, radii, opacities and fonts without a variable. The text keeps the problems that contain it: `audit.mjs shadow`. It does not know which value is right. It reads the whole file, so run it once and save the output; Figma limits the number of requests per minute.
 
 ## Pixel comparison
 

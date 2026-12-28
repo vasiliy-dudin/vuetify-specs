@@ -1,3 +1,5 @@
+import { LOADER_VARIABLES } from './VBtn.mjs'
+
 export const COLORS = ['none', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'error']
 // Figma has the five named sizes and 20 px with a 2 px line, the size OSA uses most.
 const SIZES = ['x-small', 'small', 'default', 'large', 'x-large', '20']
@@ -15,6 +17,7 @@ export default {
   virtualAxes: { color: { none: {} }, size: { 20: { size: 20, width: 2 } } },
   states: { default: {} },
   matrices: [{ color: COLORS, size: SIZES }],
+  acceptedVariables: LOADER_VARIABLES,
   figma: [
     {
       name: 'Progress / Circular',

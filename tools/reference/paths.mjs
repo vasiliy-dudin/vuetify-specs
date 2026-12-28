@@ -4,7 +4,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)))
 const OSA_MODULES = resolve(ROOT, '../omni-support-admin-frontend-master/vue3-app/node_modules')
 
-export const THEME_FILE = resolve(ROOT, '../lenta-cs-design-tokens/dist/vuetify-theme.js')
+export const TOKENS_REPOSITORY = resolve(ROOT, '../lenta-cs-design-tokens')
+export const THEME_FILE = join(TOKENS_REPOSITORY, 'dist/vuetify-theme.js')
 export const VUETIFY_PACKAGE = join(ROOT, 'node_modules/vuetify')
 export const VUE_SCRIPT = join(ROOT, 'node_modules/vue/dist/vue.global.prod.js')
 

@@ -1,4 +1,4 @@
-import { COLOR_AXES, DENSITIES, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
+import { COLOR_AXES, DENSITIES, PLAIN_FOCUS_VARIABLES, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
 
 const COLORS = ['none', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'error']
 const LAYOUT_PROPERTIES = ['width', 'height', 'textLeft', 'textCenterY', 'fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight']
@@ -41,11 +41,11 @@ export default {
   ],
   figma: [
     // REST renders a node in its own mode only, so Dark is read from a frame of instances in Dark mode next to the set.
-    { name: 'Chip NEW', nodeId: '15001:20323', frames: { dark: '15753:11172' }, matrix: 0, axes: CHIP_AXES },
+    { name: 'Chip NEW', nodeId: '15001:20323', frames: { dark: '15753:11172' }, shownLayers: ['← Icon', '→ Icon + gap'], matrix: 0, axes: CHIP_AXES },
     // The variant sets the colours, so only the layout of the base is compared.
     { name: 'base', nodeId: '15000:13094', matrix: 1, axes: { Size: { axis: 'size' }, Density: { axis: 'density' } }, only: LAYOUT_PROPERTIES, pixels: false },
     // Focus is a switch of the Default state in Figma, so it is measured on a temporary frame with instances.
-    { name: 'Chip NEW, focus on', matrix: 2, axes: CHIP_AXES, fixedAxes: { state: 'focus' } },
+    { name: 'Chip NEW, focus on', matrix: 2, axes: CHIP_AXES, fixedAxes: { state: 'focus' }, variablesOf: '15001:20323', shownLayers: ['Focus'], acceptedVariables: PLAIN_FOCUS_VARIABLES, variants: { State: 'Default' } },
     // Icons are off by default, so they are measured on temporary frames with instances.
     ...Object.entries({ 'icon on the left': 'before', 'icon on the right': 'after', 'close button': 'close', 'icon on the right and close button': 'afterAndClose' }).map(([title, icons]) => ({
       name: `base, ${title}`,
