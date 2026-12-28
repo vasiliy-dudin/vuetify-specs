@@ -1,20 +1,17 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { readCode, readParentProps } from './component-code.mjs'
+import { readTag, visualProps } from './component-props.mjs'
+import { classOf, readRules } from './css-rules.mjs'
 import { VUETIFY_PACKAGE } from './paths.mjs'
+import { loadThemes, themeValue } from './theme.mjs'
 
-const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)))
-const STYLE_TOKENS = join(ROOT, 'generated/style-tokens')
-const WEB_TYPES = join(VUETIFY_PACKAGE, 'dist/json/web-types.json')
 const BLUEPRINT = join(VUETIFY_PACKAGE, 'lib/blueprints/md3.js')
-const SERVICE_KEYS = ['$meta', 'usedInContexts', 'figmaVariableCandidates', 'propDefaults']
-// Props that never change the look, so they need no decision in the spec sheet.
-const BEHAVIOUR_PROPS = new Set([
-  'activeClass', 'closeLabel', 'symbol', 'draggable', 'exact', 'href', 'modelValue', 'replace', 'selectedClass', 'tag', 'theme', 'to', 'value',
-])
 const HAND_ROWS = [
+  'Code: constants, inline styles and props of the inner components, such as the size of an icon (file "Code" in Sources)',
   'Without `color`: colour on a card and on the page (measure in Chrome)',
-  'Parents: what each component of "Parents" changes (its `.sass`, Chrome with the parent)',
+  'Parents: what each parent changes (the two sections about parents above, its `.sass`, Chrome with the parent)',
   'Text: size, weight, letter spacing, line height, transform; style or variables to bind',
   'Behaviour: long text, stretched width, which side grows, minimum and maximum sizes',
   'Examples: cases of the documentation page that the props do not suggest',
@@ -22,33 +19,44 @@ const HAND_ROWS = [
   'Traps: every row of "Traps found on built components" in docs 06 checked',
 ]
 
-/** Formats one CSS value of the extractor JSON: the CSS variable when there is one, else the value. */
-function formatValue (value) {
-  return typeof value === 'object' && value !== null ? value.var ?? value.value : String(value)
-}
-
-function formatRule (rule) {
-  return Object.entries(rule).map(([property, value]) => `${property}: ${formatValue(value)}`).join('; ')
-}
-
-/** Groups the style keys by their first condition, such as "variant" or "state". */
-function groupStyleKeys (styles) {
-  const groups = new Map()
-  for (const key of Object.keys(styles).filter(key => !SERVICE_KEYS.includes(key))) {
-    const group = key === 'base' ? 'base' : key.split(' ')[0].split(':')[0]
-    if (!groups.has(group)) groups.set(group, [])
-    groups.get(group).push(key)
+/** Formats rules as "selector { style }"; rules with the same style, such as the same height in several sizes, share a line. */
+function formatRules (rules) {
+  const byStyle = new Map()
+  for (const { selector, atRules, style } of rules) {
+    const key = [...atRules.map(({ name, params }) => `@${name} ${params}`), style.join('; ')].join(' → ')
+    byStyle.set(key, [...(byStyle.get(key) ?? []), selector])
   }
-  return groups
+  return [...byStyle].map(([style, selectors]) => `- \`${selectors.join(', ')}\` { ${style} }`)
 }
 
-function stylesSection (styles) {
-  if (!styles) return ['## Styles', 'No extractor JSON: the component has no CSS of its own. Look for its styles in the components it is built from.']
-  const lines = ['## Styles, by condition (CSS variable where there is one)']
-  for (const [group, keys] of groupStyleKeys(styles)) {
-    lines.push(`### ${group}`, ...keys.map(key => `- \`${key}\`: ${formatRule(styles[key])}`))
-  }
-  return lines
+function stylesSection (component, { own }) {
+  if (!own.length) return ['## Styles', `vuetify.css has no rules for .${classOf(component)}. Look for its styles in the components it is built from.`]
+  return ['## Styles: rules of vuetify.css, in its order; which one wins and the final values are measured by render.mjs', ...formatRules(own)]
+}
+
+/** Lists the theme values that the rules read, as they are in the design tokens. */
+function themeSection ({ own, fromParents }, themes) {
+  const names = [...new Set([...own, ...fromParents].flatMap(({ style }) => style.join(';').match(/(?<=var\()--v-[\w-]+/g) ?? []))].sort()
+  const used = names.filter(name => themeValue(themes.light, name) !== undefined)
+  return [
+    '## Theme values in these rules, Light | Dark (from vuetify-theme.js); the prop `color` can add any other theme colour',
+    ...(used.length ? used.map(name => `- ${name}: ${themeValue(themes.light, name)} | ${themeValue(themes.dark, name)}`) : ['- none']),
+  ]
+}
+
+/** Lists what the code of the component adds to the look; the rules above do not contain it. */
+function codeSection (code) {
+  return ['## Look set by code, not by the rules above', ...(code?.look.length ? code.look.map(effect => `- ${effect}`) : ['- none of the shared functions'])]
+}
+
+function parentPropsSection (component) {
+  const given = readParentProps(component)
+  return ['## Props that parents give to this component in code', ...(given.length ? given.map(({ parent, props }) => `- inside ${parent}: ${props}`) : ['- none'])]
+}
+
+/** Lists the rules that apply only inside another component, such as VChipGroup for a selected chip. */
+function parentStylesSection ({ fromParents }) {
+  return ['## Styles that parents give to this component', ...(fromParents.length ? formatRules(fromParents) : ['- none'])]
 }
 
 /** Lists where md3 sets defaults for this component inside another one, such as VBtn inside VBtnGroup. */
@@ -58,53 +66,54 @@ function nestedDefaults (defaults, component) {
     .map(([parent, value]) => `- inside ${parent}: ${JSON.stringify(value[component])}`)
 }
 
-function defaultsSection (blueprint, component, styles) {
+function defaultsSection (blueprint, component) {
   const own = blueprint.defaults[component]
   const ownValues = own ? Object.entries(own).filter(([, value]) => typeof value !== 'object' || value === null) : []
   return [
     '## Defaults of `md3`',
     ownValues.length ? ownValues.map(([prop, value]) => `- ${prop}: ${JSON.stringify(value)}`).join('\n') : '- none of its own',
     ...nestedDefaults(blueprint.defaults, component),
-    styles?.propDefaults ? `- extractor \`propDefaults\`: ${JSON.stringify(styles.propDefaults)}` : '',
   ].filter(Boolean)
 }
 
 function propsSection (tag) {
   if (!tag) return ['## Props', 'Not in web-types.json.']
-  const visual = tag.attributes.filter(attribute => !BEHAVIOUR_PROPS.has(attribute.name))
   const type = attribute => (attribute.value?.type ?? '').replace(/\s+/g, ' ').slice(0, 60)
   return [
     '## Props that can change the look: decide "built" or "not built, because …" for each',
-    ...visual.map(attribute => `- ${attribute.name} = ${attribute.default ?? 'none'} (${type(attribute)})`),
+    ...visualProps(tag).map(attribute => `- ${attribute.name} = ${attribute.default ?? 'none'} (${type(attribute)})`),
     `Slots: ${(tag.slots ?? []).map(slot => slot.name).join(', ') || 'none'}`,
   ]
 }
 
-function sourcesSection (component, styles, tag) {
-  const folder = join(VUETIFY_PACKAGE, 'lib/components', component)
+function sourcesSection ({ fromParents }, tag, code) {
   return [
     '## Sources',
-    `- Layers and SASS variables: ${existsSync(folder) ? folder : 'no folder of this name, look in the parent component'}`,
-    `- Parents (usedInContexts): ${styles?.usedInContexts?.join(', ') || 'none'}`,
+    `- Code: ${code?.file ?? 'no file of this name in lib/components'}; layers and SASS variables: the .sass files next to it`,
+    `- Parents: ${[...new Set(fromParents.map(({ parent }) => parent))].join(', ') || 'none'}`,
     `- Documentation: ${tag?.['doc-url'] ?? 'none'} (API page; the examples are on the component page it links to)`,
   ]
 }
 
 async function main (component) {
   if (!component) throw new Error('Usage: node tools/reference/spec.mjs <VName>')
-  const stylesFile = join(STYLE_TOKENS, `${component}.json`)
-  const styles = existsSync(stylesFile) ? JSON.parse(readFileSync(stylesFile, 'utf8')) : null
-  const tags = JSON.parse(readFileSync(WEB_TYPES, 'utf8')).contributions.html.tags
+  const rules = readRules(component)
+  const tag = readTag(component)
+  const code = readCode(component)
+  if (!rules.own.length && !tag) throw new Error(`${component} is neither in web-types.json nor in vuetify.css.`)
   const { md3 } = await import(pathToFileURL(BLUEPRINT).href)
-  const tag = tags.find(item => item.name === component)
-  if (!styles && !tag) throw new Error(`${component} is neither in web-types.json nor in generated/style-tokens.`)
-  const version = styles?.$meta?.vuetifyVersion ?? 'unknown'
+  const themes = await loadThemes()
+  const { version } = JSON.parse(readFileSync(join(VUETIFY_PACKAGE, 'package.json'), 'utf8'))
   const sections = [
     [`# ${component}: spec sheet draft (Vuetify ${version}, md3)`],
-    defaultsSection(md3, component, styles),
+    defaultsSection(md3, component),
     propsSection(tag),
-    stylesSection(styles),
-    sourcesSection(component, styles, tag),
+    stylesSection(component, rules),
+    codeSection(code),
+    parentPropsSection(component),
+    parentStylesSection(rules),
+    themeSection(rules, themes),
+    sourcesSection(rules, tag, code),
     ['## Rows to fill by hand', ...HAND_ROWS.map(row => `- ${row}`)],
   ]
   console.log(sections.map(lines => lines.join('\n')).join('\n\n'))
