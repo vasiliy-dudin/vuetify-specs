@@ -12,22 +12,58 @@ Needs Node 22 or newer, Chrome or Edge (another path: `CHROME_PATH`), and these 
    node tools/reference/render.mjs VBtn
    ```
 
-2. Measure Figma: put the node IDs from `figma` of the scenario into `NODE_IDS` and the layer names of `parts` into `PART_NAMES` in the text of `figma-measure.js` and run it with the Figma tool `use_figma`. All sets must be on one page. The output is limited to 64 KB, so measure large sets one by one. Save the output with `node tools/reference/save-figma-output.mjs <file>`: it takes the latest output of this script from the newest Claude Code session transcript (`~/.claude/projects`), so the output is never retyped. A second argument names another transcript.
-3. Compare:
+2. Check that the scenarios draw every rule that `vuetify.css` has for the component, and set every prop that can change its look:
 
    ```powershell
-   node tools/reference/compare.mjs VBtn <file from step 2>
+   node tools/reference/coverage.mjs VBtn
    ```
 
+   Add what it lists to a scenario, or to `notChecked` of the scenario with the reason. It takes a component, not a scenario: VBtn covers the scenarios VBtn and VBtnIcon.
+3. Compare numbers and variable bindings. The script reads the component sets through the Figma REST API, so no measurement passes through the agent's context:
+
+   ```powershell
+   node tools/reference/compare.mjs VBtn
+   ```
+
+   Frames with instances, such as those for icons or focus, are added by their node IDs: `compare.mjs VBtn 1:2 3:4`. A file with the output of `figma-measure.js` still works in place of the IDs, see "Measuring with use_figma".
 4. Compare pixels, through the Figma REST API. The script downloads the images itself, so they do not pass through the agent's context, and prints only a short summary:
 
    ```powershell
    node tools/reference/pixels.mjs VBtn
    ```
 
-Steps 2 and 3 compare numbers and variable bindings in both modes; step 4 compares the drawn pictures. They catch different mistakes: run both.
+Step 3 compares numbers and variable bindings in both modes; step 4 compares the drawn pictures. They catch different mistakes: run both.
 
-Before a component is built, `node tools/reference/spec.mjs VBtn` prints a draft of its spec sheet: `md3` defaults, also those set inside other components, props that change the look, styles by condition, parents, sources. See "Spec sheet" in the kit's docs 06.
+Before a component is built, `node tools/reference/spec.mjs VBtn` prints a draft of its spec sheet: `md3` defaults, also those set inside other components, props that change the look, the rules of `vuetify.css` for the component, what its code adds to them, the props and rules that parents give it, the theme values that these rules read, sources. See "Spec sheet" in the kit's docs 06.
+
+`compare.mjs`, `pixels.mjs` and `coverage.mjs` stop when the measurement of Vuetify is older than the scripts, the scenario, the theme or Vuetify (`inputs.sha256`). Run `render.mjs` again then: an old measurement once hid a mistake in the engine.
+
+## Theme
+
+`theme.mjs` reads `dist/vuetify-theme.js` of the design tokens: the colours and variables of both themes, custom ones included, go to Vuetify as they are. Any other section in that file, such as `defaults`, stops the scripts, because it would be ignored without notice.
+
+## Coverage
+
+`coverage.mjs` takes every rule for the component from `vuetify.css`, the file the browser gets, and looks for a rendered case with a visible element that the rule styles. It also lists the visual props that no case sets: Vuetify applies many of them by shared classes or inline styles. It does not use `generated/style-tokens`: that output leaves out and merges rules, see the kit's docs 04.
+
+`vuetify.css` is not the only source of the look. Colours come from classes generated from the theme, other values from the code and from parents; the list of unset props and `spec.mjs` cover those.
+
+It says that a style is drawn, not that Figma matches it: that is the job of step 3. On 2026-12-28 its answer was compared with the rules that Chrome itself reports as applied (`CSS.getMatchedStylesForNode`): the same 141 rules in the five scenarios, on a part of the cases of the larger ones.
+
+- Styles that apply inside another component are only named by their parent. `spec.mjs` lists them.
+- Components nested inside, such as VIcon in VBtn, have rules of their own that are not listed.
+- Rules for print, forced colours, reduced motion and right-to-left are left out. A rule in a container query is always listed as not drawn.
+- Content that Vuetify moves to the end of the page, such as an open menu, is not found.
+
+## Variables of Figma
+
+REST gives the IDs of variables but not their names and values. They are in `figma-variables.json`. When the tokens change, `compare.mjs` warns that the table is old: run `export-figma-variables.js` with the Figma tool `use_figma` (it only reads), then `node tools/reference/save-figma-output.mjs --variables`. If Figma itself is behind the tokens, saving names the colours, and the warning stays until the variables are updated in Figma and exported again.
+
+"Binding problems" in the report also names what is drawn but not compared: gradients and images, effects other than a drop shadow, blend modes, unequal corners. Check these by eye. Paddings without a variable and small extra layers are not reported; only `pixels.mjs` can show such layers.
+
+## Measuring with use_figma
+
+The way without a REST token. Put the node IDs from `figma` of the scenario into `NODE_IDS` and the layer names of `parts` into `PART_NAMES` in the text of `figma-measure.js` and run it with `use_figma`. All sets must be on one page. The output is limited to 64 KB, so measure large sets one by one. Save the output with `node tools/reference/save-figma-output.mjs <file>`: it takes the latest output of this script from the newest Claude Code session transcript (`~/.claude/projects`), so the output is never retyped. A second argument names another transcript. Then `node tools/reference/compare.mjs VBtn <file>`. On 2026-12-28 both ways gave the same report for 7 sets. This way costs the agent up to 57,000 characters per measurement instead of a report of 300 to 1,700, and does not name the looks that are not compared, so use it only when REST is unavailable.
 
 ## Pixel comparison
 
@@ -49,7 +85,7 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 |---|---|
 | `light.html`, `dark.html` | Page with all cases. Opens in a browser; hover and focus are not switched on there |
 | `light.png`, `dark.png` | Screenshots with all states switched on |
-| `vuetify.json` | Measured values |
+| `vuetify.json`, `inputs.sha256` | Measured values, and the hash of what they depend on |
 | `report.md` | Differences, missing variants, binding problems, and targets that are not in the Figma output ("Not measured", also printed to stderr), such as frames of instances that no longer exist |
 
 ## Scenario, `scenarios/<VName>.mjs`
@@ -58,10 +94,11 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 |---|---|
 | `component`, `slotText`, `textSelector` | Vuetify component, its text and the element that holds the text |
 | `rootSelector` | Optional element to measure and to put in a state, when the component wraps it, such as `.v-btn` inside VFab |
-| `caseClass` | Optional class of the element around the component, for styles that a parent gives, such as `v-chip-group` |
+| `caseClass` | Optional class of the element around the component, for styles that a parent gives, such as `v-chip-group`. It gives only the rules of the parent, not the props that the parent sets in code |
 | `defaults` | Value of every axis when a matrix does not list it |
 | `props` | Optional props that every case gets, such as a fixed `modelValue` |
 | `parts` | Selectors of inner parts to measure: icons, loader |
+| `notChecked` | Optional parts of selectors, or `prop:<name>`, that no case draws, each with its reason, for `coverage.mjs`: `{ '.v-chip--label': 'why' }` |
 | `virtualAxes` | Axes that stand for several props, or for a prop that Figma writes as text |
 | `states` | For each state: `props` to add, or `pseudo` classes to switch on |
 | `matrices` | Axis values to combine. Several small matrices instead of one full product |
