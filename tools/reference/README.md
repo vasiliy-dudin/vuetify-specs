@@ -50,7 +50,7 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 | `light.html`, `dark.html` | Page with all cases. Opens in a browser; hover and focus are not switched on there |
 | `light.png`, `dark.png` | Screenshots with all states switched on |
 | `vuetify.json` | Measured values |
-| `report.md` | Differences, missing variants, binding problems |
+| `report.md` | Differences, missing variants, binding problems, and targets that are not in the Figma output ("Not measured", also printed to stderr), such as frames of instances that no longer exist |
 
 ## Scenario, `scenarios/<VName>.mjs`
 

@@ -63,18 +63,27 @@ function unpackFigma ({ paints, pool, sets }) {
   return { paints, sets: sets.map(set => ({ ...set, variants: set.variants.map(unpackVariant(set.axisNames)) })) }
 }
 
+// A target left out of the Figma output must show in the report, or a reader takes the report for a full check.
+/** Returns the report section that names the targets without a measurement, or null when all were measured. */
+function unmeasuredSection (targets) {
+  if (!targets.length) return null
+  const lines = targets.map(target => `- ${target.name}: ${target.nodeId ? `set \`${target.nodeId}\`, not in the output` : 'frame of instances, not in the output'}`)
+  return ['## Not measured', '', `${targets.length} of the scenario's targets are not in the Figma output, so they are not checked:`, '', ...lines].join('\n')
+}
+
 async function main (scenarioName, figmaFile) {
   if (!figmaFile) throw new Error('Usage: node tools/reference/compare.mjs <scenario> <file with the output of figma-measure.js>')
   const scenario = await loadScenario(scenarioName)
   const folder = outputFolder(scenarioName)
   const vuetify = readVuetify(folder)
   const figma = unpackFigma(JSON.parse(readFileSync(figmaFile, 'utf8')))
-  const reports = scenario.figma.flatMap(target => {
-    const figmaSet = figma.sets.find(set => target.nodeId ? set.nodeId === target.nodeId : set.name === target.name)
-    return figmaSet ? [setReport(compareSet(scenario, target, figmaSet, figma.paints, vuetify))] : []
-  })
-  if (!reports.length) throw new Error('None of the component sets of the scenario is in the Figma file output.')
-  const report = [`# ${scenarioName}: Vuetify and Figma`, ...reports].join('\n\n')
+  const findSet = target => figma.sets.find(set => target.nodeId ? set.nodeId === target.nodeId : set.name === target.name)
+  const measured = scenario.figma.filter(findSet)
+  const unmeasured = scenario.figma.filter(target => !findSet(target))
+  if (!measured.length) throw new Error('None of the component sets of the scenario is in the Figma file output.')
+  const reports = measured.map(target => setReport(compareSet(scenario, target, findSet(target), figma.paints, vuetify)))
+  if (unmeasured.length) console.error(`Not measured: ${unmeasured.map(target => target.name).join('; ')}`)
+  const report = [`# ${scenarioName}: Vuetify and Figma`, ...reports, unmeasuredSection(unmeasured)].filter(Boolean).join('\n\n')
   writeFileSync(join(folder, 'report.md'), report + '\n')
   console.log(report)
 }
