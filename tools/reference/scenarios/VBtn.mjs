@@ -15,14 +15,19 @@ export const states = {
   loading: { props: { loading: true } },
 }
 
-const FIGMA_COLORS = Object.fromEntries(COLORS.map(color => [color[0].toUpperCase() + color.slice(1), color]))
+const figmaColors = colors => Object.fromEntries(colors.map(color => [color[0].toUpperCase() + color.slice(1), color]))
 const FIGMA_VARIANTS = Object.fromEntries(VARIANTS.map(variant => [variant[0].toUpperCase() + variant.slice(1), variant]))
 
 export const COLOR_AXES = {
-  Color: { axis: 'color', values: FIGMA_COLORS },
+  Color: { axis: 'color', values: figmaColors(COLORS) },
   Variant: { axis: 'variant', values: FIGMA_VARIANTS },
   State: { axis: 'state', values: Object.fromEntries(Object.keys(states).map(state => [state[0].toUpperCase() + state.slice(1), state])) },
 }
+
+// `None` of the kit buttons is a button without colour. md3 makes a button primary when color is left out, so it needs null.
+export const BUTTON_COLORS = COLORS.map(color => color === 'default' ? 'none' : color)
+export const NO_COLOR = { none: { color: null } }
+export const BUTTON_COLOR_AXES = { ...COLOR_AXES, Color: { axis: 'color', values: figmaColors(BUTTON_COLORS) } }
 
 export default {
   component: 'VBtn',
@@ -34,16 +39,17 @@ export default {
   animatedParts: ['loader'],
   defaults: { color: 'primary', variant: 'elevated', size: 'default', density: 'default', stacked: 'false', icons: 'none', state: 'default' },
   virtualAxes: {
+    color: NO_COLOR,
     stacked: { false: {}, true: { stacked: true } },
     icons: { none: {}, before: { prependIcon: 'mdi-plus' }, both: { prependIcon: 'mdi-plus', appendIcon: 'mdi-plus' } },
   },
   states,
   matrices: [
-    { color: COLORS, variant: VARIANTS, state: Object.keys(states).filter(state => state !== 'focus') },
+    { color: BUTTON_COLORS, variant: VARIANTS, state: Object.keys(states).filter(state => state !== 'focus') },
     { size: SIZES, density: DENSITIES, stacked: ['false', 'true'] },
     { size: SIZES, density: DENSITIES, icons: ['both'] },
     { size: SIZES, density: DENSITIES, stacked: ['true'], icons: ['before'] },
-    { color: COLORS, variant: VARIANTS, state: ['focus'] },
+    { color: BUTTON_COLORS, variant: VARIANTS, state: ['focus'] },
   ],
   figma: [
     {
@@ -53,10 +59,10 @@ export default {
       frames: { dark: '15753:29608' },
       matrix: 0,
       parts: PARTS,
-      axes: COLOR_AXES,
+      axes: BUTTON_COLOR_AXES,
     },
     // Focus is a switch of the Default state in Figma, so it is measured on a temporary frame with instances.
-    { name: 'Button NEW, focus on', matrix: 4, axes: COLOR_AXES, fixedAxes: { state: 'focus' } },
+    { name: 'Button NEW, focus on', matrix: 4, axes: BUTTON_COLOR_AXES, fixedAxes: { state: 'focus' } },
     {
       name: 'Button / base',
       nodeId: '14986:4452',
@@ -77,4 +83,43 @@ export default {
       pixels: false,
     })),
   ],
+  // Read by coverage.mjs. Values were measured in Chrome on 2026-12-28.
+  notChecked: {
+    '.v-btn--flat': 'same look as variant flat',
+    'prop:flat': 'same look as variant flat',
+    '.v-btn[aria-haspopup="menu"]': 'a button with an open menu looks like active, also on hover and focus',
+    '.v-btn--active:hover': 'the kit has no state for hover on an active button',
+    '.v-btn--active:focus-visible': 'the kit has no state for focus on an active button',
+    '.v-btn--elevated:active': 'the kit has no pressed state; the shadow is that of the state default',
+    '.v-btn--disabled:hover': 'same look as disabled',
+    '.v-btn--loading .v-btn__prepend': 'icons keep their place and get opacity 0, the same as the layers in Figma',
+    '.v-btn--loading .v-btn__append': 'icons keep their place and get opacity 0, the same as the layers in Figma',
+    '.v-btn--stacked .v-btn__append': 'mirrors the icon above the text, which is measured',
+    '.v-icon--start': 'an icon inside the text has the margins of prepend-icon',
+    '.v-icon--end': 'an icon inside the text has the margins of append-icon',
+    '.v-btn--slim': 'side padding 8 instead of 16; to be decided with VCard, whose actions set it',
+    'prop:slim': 'side padding 8 instead of 16; to be decided with VCard, whose actions set it',
+    '.v-btn--border': 'not built: a second border beside the variant outlined',
+    'prop:border': 'not built: a second border beside the variant outlined',
+    '.v-btn--rounded': 'only for rounded without a value; md3 sets xl',
+    'prop:rounded': 'the radius is overridden in an instance',
+    'prop:tile': 'the radius is overridden in an instance',
+    '.v-btn--spaced': 'only moves the text and icons of a wide button',
+    'prop:spaced': 'only moves the text and icons of a wide button',
+    '.v-ripple__container': 'animation of a click',
+    'prop:ripple': 'animation of a click',
+    '.v-btn--absolute': 'placement on the page',
+    '.v-btn--fixed': 'placement on the page',
+    'prop:location': 'placement on the page',
+    'prop:position': 'placement on the page',
+    'prop:readonly': 'no look of its own',
+    'prop:text': 'content',
+    'prop:activeColor': 'another colour of the same variants',
+    'prop:baseColor': 'another colour of the same variants',
+    'prop:elevation': 'not built: md3 levels of the variant elevated only',
+    'prop:hoverElevation': 'not built: md3 levels of the variant elevated only',
+    'prop:height': 'the kit has the heights of size and density only',
+    'prop:minHeight': 'the kit has the heights of size and density only',
+    'prop:maxHeight': 'the kit has the heights of size and density only',
+  },
 }

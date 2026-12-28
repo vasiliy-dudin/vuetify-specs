@@ -1,4 +1,4 @@
-import { COLORS, COLOR_AXES, DENSITIES, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
+import { BUTTON_COLORS, BUTTON_COLOR_AXES, DENSITIES, NO_COLOR, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
 
 const { default: base, hover, disabled, loading } = buttonStates
 // VFab has no Active state: its prop active shows or hides the button.
@@ -23,11 +23,12 @@ export default {
   animatedParts: ['loader'],
   defaults: { color: 'primary', variant: 'elevated', size: 'default', density: 'default', extended: 'false', state: 'default' },
   virtualAxes: {
+    color: NO_COLOR,
     extended: { false: { icon: 'mdi-plus' }, true: { extended: true, prependIcon: 'mdi-plus', text: 'Fab' } },
   },
   states,
   matrices: [
-    { color: COLORS, variant: VARIANTS, state: Object.keys(states) },
+    { color: BUTTON_COLORS, variant: VARIANTS, state: Object.keys(states) },
     { size: SIZES, density: DENSITIES, extended: ['false'] },
     { size: SIZES, density: DENSITIES, extended: ['true'] },
   ],
@@ -39,7 +40,7 @@ export default {
       frames: { dark: '15755:18733' },
       matrix: 0,
       parts: PARTS,
-      axes: { Color: COLOR_AXES.Color, Variant: COLOR_AXES.Variant, State: COLOR_AXES.State },
+      axes: { Color: BUTTON_COLOR_AXES.Color, Variant: BUTTON_COLOR_AXES.Variant, State: BUTTON_COLOR_AXES.State },
       only: LOOK_PROPERTIES,
     },
     // The base owns layout only; its parent sets colours, radius and shadow.
