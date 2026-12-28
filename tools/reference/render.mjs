@@ -5,6 +5,7 @@ import { evaluate, withBrowser } from './chrome.mjs'
 import { measureInPage } from './measure-in-page.mjs'
 import { buildPage } from './page-template.mjs'
 import { fileUrl, loadScenario, outputFolder } from './paths.mjs'
+import { saveRendered } from './rendered.mjs'
 
 const THEMES = ['light', 'dark']
 const PAGE_WIDTH = 1280
@@ -58,7 +59,7 @@ async function main (scenarioName) {
     for (const theme of THEMES) themes[theme] = await renderTheme(send, scenario, cases, folder, theme)
     return themes
   })
-  writeFileSync(join(folder, 'vuetify.json'), JSON.stringify(measured, null, 2))
+  saveRendered(scenarioName, measured)
   console.log(`${scenarioName}: ${cases.length} cases in ${THEMES.length} themes → ${folder}`)
 }
 

@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { caseProps } from './cases.mjs'
-import { FONT_STYLESHEETS, THEME_FILE, VUE_SCRIPT, VUETIFY_PACKAGE, fileUrl } from './paths.mjs'
+import { FONT_STYLESHEETS, VUE_SCRIPT, VUETIFY_PACKAGE, fileUrl } from './paths.mjs'
+import { loadThemes } from './theme.mjs'
 
 // Transitions are off and animations are frozen at one moment, so the result does not depend on timing.
 const PAGE_CSS = `
@@ -47,8 +48,7 @@ function pageData (scenario, cases) {
 /** Returns a page that renders all cases with the md3 blueprint and one theme from the design tokens. */
 export async function buildPage (scenario, cases, themeName) {
   const { md3 } = await import(fileUrl(join(VUETIFY_PACKAGE, 'lib/blueprints/md3.js')))
-  const { default: tokens } = await import(fileUrl(THEME_FILE))
-  const options = { blueprint: md3, theme: { defaultTheme: themeName, themes: tokens.themes } }
+  const options = { blueprint: md3, theme: { defaultTheme: themeName, themes: await loadThemes() } }
   return `<!doctype html>
 <html><head><meta charset="utf-8"><title>${scenario.component} ${themeName}</title>
 ${stylesheetTags()}

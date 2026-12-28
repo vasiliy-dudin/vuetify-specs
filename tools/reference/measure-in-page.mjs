@@ -31,7 +31,9 @@ export async function measureInPage ({ rootSelector, textSelector, parts, screen
     const style = getComputedStyle(node)
     const text = textBox(node)
     // An empty element, such as the content of a progress circle without a slot, holds no text.
-    if (!text.width || !text.height) return null
+    // An icon is empty too, but it draws its glyph in ::before.
+    const drawsGlyph = getComputedStyle(node, '::before').content !== 'none'
+    if (!drawsGlyph && (!text.width || !text.height)) return null
     return {
       box: [text.left - box.left, text.top - box.top, text.width, text.height],
       left: text.left - box.left,

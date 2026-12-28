@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { caseKey, toScenarioAxes } from './cases.mjs'
 import { evaluate, withBrowser } from './chrome.mjs'
@@ -6,6 +6,7 @@ import { downloadImages, getNodes } from './figma-rest.mjs'
 import { readVariants } from './figma-variants.mjs'
 import { loadScenario, outputFolder } from './paths.mjs'
 import { comparePixelsInPage } from './pixels-in-page.mjs'
+import { readRendered } from './rendered.mjs'
 
 const THEMES = ['light', 'dark']
 // Same device scale as render.mjs, so both images have the same pixels.
@@ -33,14 +34,6 @@ function progress (message) {
 /** Node IDs to read for each theme of a target: the component set for Light, or frames of instances. */
 function themeSources (target) {
   return { light: target.frames?.light ?? target.nodeId, dark: target.frames?.dark }
-}
-
-function readVuetify (folder) {
-  const file = join(folder, 'vuetify.json')
-  if (!existsSync(file)) throw new Error(`No ${file}. Run render.mjs for this scenario first.`)
-  const measured = JSON.parse(readFileSync(file, 'utf8'))
-  if (measured.light[0].pageLeft === undefined) throw new Error('vuetify.json has no positions: run render.mjs again.')
-  return Object.fromEntries(Object.entries(measured).map(([theme, cases]) => [theme, new Map(cases.map(item => [item.key, item]))]))
 }
 
 // Parts that move in Vuetify, such as a spinning loader, differ in every screenshot, so they are masked like texts.
@@ -147,7 +140,7 @@ async function main (scenarioName) {
   if (!scenarioName) throw new Error('Usage: node tools/reference/pixels.mjs <scenario>, after render.mjs')
   const scenario = await loadScenario(scenarioName)
   const folder = outputFolder(scenarioName)
-  const vuetify = readVuetify(folder)
+  const vuetify = readRendered(scenarioName)
   progress('reading the Figma nodes')
   const { pairs, unchecked } = await collectPairs(scenario, vuetify)
   if (!pairs.length) throw new Error('No Figma variant matched a case of the scenario: check the axes of its targets.')
@@ -168,5 +161,6 @@ setTimeout(() => {
 
 main(process.argv[2]).catch(error => {
   console.error(`pixels.mjs: ${error.message}`)
-  process.exit(1)
+  // process.exit during a network request crashes Node on Windows.
+  process.exitCode = 1
 })
