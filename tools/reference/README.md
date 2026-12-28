@@ -92,7 +92,8 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 
 | Field | Meaning |
 |---|---|
-| `component`, `slotText`, `textSelector` | Vuetify component, its text and the element that holds the text |
+| `component`, `slotText`, `textSelector` | Vuetify component, its text and the element that holds the text. `':scope'`: the component holds its text itself |
+| `stateSelector` | Element that gets the hover or focus, when it is not the component itself, as `.v-field` in VTextField |
 | `rootSelector` | Optional element to measure and to put in a state, when the component wraps it, such as `.v-btn` inside VFab |
 | `caseClass` | Optional class of the element around the component, for styles that a parent gives, such as `v-chip-group`. It gives only the rules of the parent, not the props that the parent sets in code |
 | `defaults` | Value of every axis when a matrix does not list it |

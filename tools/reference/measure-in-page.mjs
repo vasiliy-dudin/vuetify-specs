@@ -25,7 +25,8 @@ export async function measureInPage ({ rootSelector, textSelector, parts, screen
   }
 
   const measureText = (root, box) => {
-    const node = root.querySelector(textSelector)
+    // Some components, such as VAvatar, hold their text themselves.
+    const node = textSelector === ':scope' ? root : root.querySelector(textSelector)
     const opacity = node ? innerOpacity(node, root) : 0
     if (!opacity) return null
     const style = getComputedStyle(node)

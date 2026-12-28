@@ -30,7 +30,7 @@ async function forceStates (send, scenario, cases) {
   for (const { key, axes } of cases) {
     const forcedPseudoClasses = scenario.states[axes.state].pseudo
     if (!forcedPseudoClasses) continue
-    const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: `[data-case="${key}"] ${scenario.rootSelector ?? '> *'}` })
+    const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: `[data-case="${key}"] ${scenario.stateSelector ?? scenario.rootSelector ?? '> *'}` })
     await send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses })
   }
 }
