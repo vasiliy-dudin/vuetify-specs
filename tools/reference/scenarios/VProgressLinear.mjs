@@ -20,8 +20,6 @@ export default {
   acceptedVariables: Object.fromEntries(['fill of Track: tonal/<color>', 'fill of Track: tonal/default', 'fill of Buffer: tonal/<color>', 'fill of Buffer: tonal/default'].map(place => [place, 'the colour at .12, a number in the CSS of VProgressLinear; tonal/* has the same value'])),
   notChecked: {
     '__wavy': 'shape="wavy" is not built: not the default of md3, not used in OSA',
-    '__track': 'shape="wavy"',
-    '__wave': 'shape="wavy"',
     '__stream': 'stream is an animated dotted line; not used in OSA',
     '--reverse': 'mirrored bar: flip the instance',
     '--striped': 'not used in OSA',
@@ -32,8 +30,8 @@ export default {
     '__content': 'the slot is the text over the bar; the kit has the switch Label instead, waits for a decision of the user',
     'prop:height': 'the height of the instance; 2, 8 and 16 were measured in Chrome and in Figma',
     'prop:active': 'hides the bar',
-    ...Object.fromEntries(['absolute', 'location', 'clickable', 'max', 'transition', 'reveal'].map(name => ['prop:' + name, 'position or behaviour, no look'])),
-    ...Object.fromEntries(['chunkCount', 'chunkGap', 'chunkWidth', 'bgColor', 'bgOpacity', 'bufferColor', 'bufferOpacity', 'opacity', 'tile', 'reverse', 'shape', 'stream', 'striped'].map(name => ['prop:' + name, 'not used in OSA'])),
+    ...Object.fromEntries(['clickable', 'max', 'reveal'].map(name => ['prop:' + name, 'position or behaviour, no look'])),
+    ...Object.fromEntries(['chunkCount', 'chunkGap', 'chunkWidth', 'bgColor', 'bgOpacity', 'bufferColor', 'bufferOpacity', 'opacity', 'tile', 'reverse', 'shape', 'stream', 'striped'].map(name => ['prop:' + name, 'not built: other looks of the bar'])),
     ...Object.fromEntries(['rounded', 'roundedBar', 'stopIndicator', 'variant'].map(name => ['prop:' + name, 'the value of md3 is drawn'])),
   },
   figma: [

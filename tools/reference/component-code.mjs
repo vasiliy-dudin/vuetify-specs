@@ -15,7 +15,7 @@ const LOOK_FUNCTIONS = {
 }
 
 /** Returns the path of the compiled code of every component by name. */
-function componentFiles () {
+export function componentFiles () {
   const files = readdirSync(COMPONENTS, { recursive: true }).filter(file => /^V\w+\.js$/.test(basename(file)))
   return new Map(files.map(file => [basename(file, '.js'), join(COMPONENTS, file)]))
 }
@@ -43,6 +43,17 @@ export function readParentProps (component) {
     })
     return [...written, ...fromVariables]
   })
+}
+
+/** Returns a component and those whose props it takes over whole, such as VTextField, VInput and VField: their styles are its look. */
+export function readFamily (component) {
+  const files = componentFiles()
+  const family = new Set([component])
+  for (const name of family) {
+    const code = files.has(name) ? readFileSync(files.get(name), 'utf8') : ''
+    for (const [, base] of code.matchAll(/\.\.\.(?:omit\()?make(V[A-Z]\w+?)Props\(/g)) family.add(base)
+  }
+  return [...family]
 }
 
 /** Returns the path of a component's code and what that code adds to the look besides the CSS rules. */

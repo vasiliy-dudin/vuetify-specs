@@ -12,7 +12,7 @@ Needs Node 22 or newer, Chrome or Edge (another path: `CHROME_PATH`), and these 
    node tools/reference/render.mjs VBtn
    ```
 
-2. Check that the scenarios draw every rule that `vuetify.css` has for the component, and set every prop that can change its look:
+2. Check that the scenarios draw everything that Vuetify can draw: values of props, pairs of states, rules of `vuetify.css`:
 
    ```powershell
    node tools/reference/coverage.mjs VBtn
@@ -50,7 +50,13 @@ Before a component is built, `node tools/reference/spec.mjs VBtn` prints a draft
 
 ## Coverage
 
-`coverage.mjs` takes every rule for the component from `vuetify.css`, the file the browser gets, and looks for a rendered case with a visible element that the rule styles. It also lists the visual props that no case sets: Vuetify applies many of them by shared classes or inline styles. It does not use `generated/style-tokens`: that output leaves out and merges rules, see the kit's docs 04.
+`coverage.mjs` answers one question: does Vuetify have a variant, state or part that no case draws. The first line of the report is COMPLETE or NOT COMPLETE. It checks:
+
+- **Values of props.** Every value that `web-types.json` allows, such as the seven of `variant`. A value counts as drawn when a case sets it, or when it is the default of `md3` or of the component. Props without a list of values are listed when no case sets them; props of place, width and motion are left out (`PLACE_PROPS` in `completeness.mjs`).
+- **Pairs of states.** It renders every two states of the scenario together, such as error and focus, in every variant, and reports a pair whose look equals no drawn state (Light only, `state-pairs.mjs`). Pairs that cannot exist are skipped: focus on a disabled component, hover where the browser sends no pointer events. For several scenarios of one component it takes the states of the first.
+- **Rules.** Every rule for the component in `vuetify.css`, the file the browser gets, needs a rendered case with a visible element that it styles. Rules of the components it is built on count too: VTextField takes its props from VInput and VField, and its look is written there.
+
+What is left out needs a reason in `notChecked`. Begin it with `not built:` when Vuetify has something that the kit lacks. The report repeats these, and every missing value of a prop, in "Vuetify has it, the kit does not": pass that list on to the user. Tested on 2026-12-28 with the scenario of VTextField as it was before: it named `solo`, `solo-filled`, `solo-inverted`, `plain` and the error in focus, which had been missed. It does not use `generated/style-tokens`: that output leaves out and merges rules, see the kit's docs 04.
 
 `vuetify.css` is not the only source of the look. Colours come from classes generated from the theme, other values from the code and from parents; the list of unset props and `spec.mjs` cover those.
 
@@ -132,7 +138,7 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 | `defaults` | Value of every axis when a matrix does not list it |
 | `props` | Optional props that every case gets, such as a fixed `modelValue` |
 | `parts` | Selectors of inner parts to measure: icons, loader |
-| `notChecked` | Optional parts of selectors, or `prop:<name>`, that no case draws, each with its reason, for `coverage.mjs`: `{ '.v-chip--label': 'why' }` |
+| `notChecked` | Optional parts of selectors, `prop:<name>`, `prop:<name>=<value>` or `state:<a>+<b>` that no case draws, each with its reason, for `coverage.mjs`: `{ '.v-chip--label': 'why' }`. `not built: …` marks what the kit lacks |
 | `virtualAxes` | Axes that stand for several props, or for a prop that Figma writes as text |
 | `states` | For each state: `props` to add, or `pseudo` classes to switch on |
 | `matrices` | Axis values to combine. Several small matrices instead of one full product |

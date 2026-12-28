@@ -1,4 +1,4 @@
-import { BUTTON_COLORS, BUTTON_COLOR_AXES, DENSITIES, LOADER_VARIABLES, NO_COLOR, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
+import button, { BUTTON_COLORS, BUTTON_COLOR_AXES, DENSITIES, LOADER_VARIABLES, NO_COLOR, SIZES, VARIANTS, states as buttonStates } from './VBtn.mjs'
 
 const { default: base, hover, disabled, loading } = buttonStates
 // VFab has no Active state: its prop active shows or hides the button.
@@ -33,6 +33,19 @@ export default {
     { size: SIZES, density: DENSITIES, extended: ['true'] },
   ],
   acceptedVariables: LOADER_VARIABLES,
+  notChecked: {
+    ...button.notChecked,
+    'state:hover+disabled': 'not built: VFab, unlike VBtn, lets a disabled button react to the pointer',
+    'state:hover+loading': 'not built: VFab, unlike VBtn, lets a loading button react to the pointer',
+    ':focus': 'not built: focus ring, as in the kit buttons',
+    '.v-btn--active': 'VFab hands no active to its button: its prop active shows or hides it',
+    'prop:active': 'shows or hides the button',
+    '.v-btn--stacked': 'not built: icon above the text',
+    'prop:stacked': 'not built: icon above the text',
+    '.v-btn__append': 'not built: icon after the text of an extended button',
+    'prop:appendIcon': 'not built: icon after the text of an extended button',
+    '.v-fab--': 'placement on the page',
+  },
   figma: [
     {
       name: 'Fab',
