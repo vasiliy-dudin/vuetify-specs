@@ -1,5 +1,5 @@
 {
- "tokensHash": "ecdf32e0094e77476ef30e19c042f04fbca150649c1582547d76bc2a74eabd4d",
+ "tokensHash": "33cac4851f3e8e25bc5278d2960b1751a9526840cba7615fca4b72a41db278bd",
  "modes": {
   "759:0": "Light",
   "759:1": "Dark"
@@ -789,6 +789,12 @@
   "VariableID:15840:4087": "input/details|52 50 49 0.522|232 229 228 0.7",
   "VariableID:15865:10727": "input/inverted/value|240 241 243 0.87|27 28 29 1",
   "VariableID:15865:10728": "input/inverted/icon|240 241 243 0.6|27 28 29 0.7",
-  "VariableID:15865:10729": "input/inverted/placeholder|240 241 243 0.3306|27 28 29 0.5"
+  "VariableID:15865:10729": "input/inverted/placeholder|240 241 243 0.3306|27 28 29 0.5",
+  "VariableID:15886:466": "progress/stripe|255 255 255 0.25",
+  "VariableID:15886:467": "progress/stream-opacity",
+  "VariableID:15938:30379": "tonal/on-surface-variant|240 241 243 0.12|27 28 29 0.12",
+  "VariableID:15938:30380": "input/textarea/placeholder|52 50 49 0.3306|232 229 228 0.5",
+  "VariableID:15982:11560": "card/disabled-opacity",
+  "VariableID:15982:11561": "card/subtitle-opacity"
  }
 }
