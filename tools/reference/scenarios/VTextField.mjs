@@ -10,17 +10,17 @@ const VARIANTS = {
   Plain: 'plain',
 }
 const STATES = { Default: 'default', Hover: 'hover', Focus: 'focus', Disabled: 'disabled', Error: 'error', 'Error Focus': 'error-focus' }
-const VALUES = { False: 'empty', True: 'value' }
-const SET_ID = '14421:45272'
+export const VALUES = { False: 'empty', True: 'value' }
+export const SET_ID = '14421:45272'
 // The text of an input is no text node for the scripts: pixels.mjs checks its place and look.
 const PROPERTIES = ['width', 'height', 'opacity']
-const FIELD_AXES = {
+export const FIELD_AXES = {
   Variant: { axis: 'variant', values: VARIANTS },
   Density: { axis: 'density', values: Object.fromEntries(Object.entries(DENSITIES).map(([name, value]) => [value, name])) },
   State: { axis: 'state', values: STATES },
   'Has Value': { axis: 'value', values: VALUES },
 }
-const FIELD_MATRIX = { variant: Object.values(VARIANTS), density: Object.keys(DENSITIES), state: Object.values(STATES) }
+export const FIELD_MATRIX = { variant: Object.values(VARIANTS), density: Object.keys(DENSITIES), state: Object.values(STATES) }
 
 export default {
   component: 'VTextField',
@@ -62,10 +62,6 @@ export default {
     ':focus': 'removes the outline of the browser',
     ':active': 'removes the outline of the browser',
     ':invalid': 'removes the shadow of the browser',
-    '--prefixed': 'see prop:prefix',
-    '--suffixed': 'see prop:suffix',
-    '__prefix': 'see prop:prefix',
-    '__suffix': 'see prop:suffix',
     '--vertical': 'VTextField takes over no direction from VInput',
     'v-input__prepend': 'see prop:prependIcon',
     'v-input__append': 'see prop:appendIcon',
@@ -82,20 +78,16 @@ export default {
     '.v-field__clearable': 'on touch screens the cross is always visible, as persistentClear draws it',
     '--reverse': 'see prop:reverse',
     '--has-background': 'see prop:bgColor',
-    '--loading': 'see prop:loading',
     'state:hover+error': 'not built: filled and solo-filled get an overlay of 8 % in place of 4 %, other variants look like error',
     'state:disabled+error': 'not built: looks like disabled with a darker label and line, never red',
-    'prop:prefix': 'not built: text before the value',
-    'prop:suffix': 'not built: text after the value',
-    'prop:counter': 'not built: number of characters under the field',
+    'prop:counter': 'Counter in InputDetails; size, place and colour were measured in Chrome and set by hand',
     'prop:persistentCounter': 'see prop:counter',
-    'prop:prependIcon': 'not built: icon outside the field, on the left',
-    'prop:appendIcon': 'not built: icon outside the field, on the right',
-    'prop:loading': 'not built: progress line at the bottom of the field',
-    'prop:singleLine': 'not built: the label disappears instead of moving up',
+    'prop:prependIcon': 'an icon next to the field, gap 16',
+    'prop:appendIcon': 'an icon next to the field, gap 16',
+    'prop:singleLine': 'Label off in the kit',
     'prop:rounded': 'not built: other radius',
     'prop:tile': 'not built: no radius',
-    'prop:reverse': 'not built: text and line mirrored',
+    'prop:reverse': 'not built: Value and Label are aligned right on the instance; in Outlined the floating label stays on the left',
     'prop:flat': 'not built: solo without a shadow',
     'prop:color': 'not built: colour of label and line in focus; without it both have the colour of the text',
     'prop:baseColor': 'not built: colour of label and line without focus',
