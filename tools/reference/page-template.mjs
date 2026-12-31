@@ -21,7 +21,7 @@ const APP_TEMPLATE = `
   <div v-for="item in cases" :key="item.key" class="case">
     <div class="case-label">{{ item.label }}</div>
     <div :data-case="item.key" :class="caseClass" style="display: flex">
-      <component :is="component" v-bind="item.props"><template v-if="slotText" #default>{{ slotText }}</template></component>
+      <component :is="component" v-bind="item.props"><template v-if="slotText || children.length" #default>{{ slotText }}<component v-for="(child, index) in children" :key="index" :is="child.component" v-bind="child.props"></component></template></component>
     </div>
   </div>
 </div></v-card></v-app>`
@@ -36,6 +36,8 @@ function pageData (scenario, cases) {
   return {
     component: scenario.component,
     slotText: scenario.slotText,
+    // Components inside the slot, such as the checkboxes of a group: { component, props }.
+    children: scenario.children ?? [],
     caseClass: scenario.caseClass,
     cases: cases.map(({ key, axes }) => ({
       key,

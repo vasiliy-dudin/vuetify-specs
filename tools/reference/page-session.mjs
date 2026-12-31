@@ -33,6 +33,8 @@ async function forceStates (send, scenario, cases) {
 export async function openPage (send, { scenario, cases, file, themeName, themes }) {
   writeFileSync(file, await buildPage(scenario, cases, themeName, themes))
   await setViewport(send, FIRST_HEIGHT)
+  // Movement that a script draws ignores the frozen CSS animations; Vuetify stops it when the system asks for less motion.
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: scenario.reducedMotion ? 'reduce' : '' }] })
   await send('Page.navigate', { url: fileUrl(file) })
   await setViewport(send, await evaluate(send, PAGE_READY))
   await forceStates(send, scenario, cases)

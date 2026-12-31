@@ -132,6 +132,7 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 | Field | Meaning |
 |---|---|
 | `component`, `slotText`, `textSelector` | Vuetify component, its text and the element that holds the text. `':scope'`: the component holds its text itself |
+| `children` | Components inside the default slot, as `{ component, props }`: the checkboxes of `VCheckboxGroup`. Drawn after `slotText`, the same in every case |
 | `stateSelector` | Element that gets the hover or focus, when it is not the component itself, as `.v-field` in VTextField |
 | `rootSelector` | Optional element to measure and to put in a state, when the component wraps it, such as `.v-btn` inside VFab |
 | `caseClass` | Optional class of the element around the component, for styles that a parent gives, such as `v-chip-group`. It gives only the rules of the parent, not the props that the parent sets in code |
@@ -139,7 +140,8 @@ Needs a Figma personal access token with the scope `file_content:read`. Put the 
 | `props` | Optional props that every case gets, such as a fixed `modelValue` |
 | `parts` | Selectors of inner parts to measure: icons, loader |
 | `notChecked` | Optional parts of selectors, `prop:<name>`, `prop:<name>=<value>` or `state:<a>+<b>` that no case draws, each with its reason, for `coverage.mjs`: `{ '.v-chip--label': 'why' }`. `not built: …` marks what the kit lacks |
-| `figmaOnlyVariables` | Colours that only Figma draws, because it has no other way to get the look, each with its reason, for `variables.mjs`: `{ 'fill of Label on border: schemes/surface': 'why' }`. Another variable in the same place is still reported |
+| `figmaOnlyVariables` | Colours that only Figma draws, because it has no other way to get the look, each with its reason, for `variables.mjs`: `{ 'fill of Label on border: schemes/surface': 'why' }`. Another variable in the same place is still reported. A target can have its own list |
+| `reducedMotion` | `true` when a script, not CSS, moves the component, such as the wave of VProgressLinear: the page asks for less motion, so Vuetify draws it at rest |
 | `virtualAxes` | Axes that stand for several props, or for a prop that Figma writes as text |
 | `states` | For each state: `props` to add, or `pseudo` classes to switch on |
 | `matrices` | Axis values to combine. Several small matrices instead of one full product |

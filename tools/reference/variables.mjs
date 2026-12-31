@@ -16,7 +16,7 @@ import { createNamer, findWrongVariables } from './variable-meaning.mjs'
 import { findWrongPurpose } from './variable-purpose.mjs'
 
 const THEMES = ['light', 'dark']
-// A target without colours of its own (pixels: false) is skipped: its parent sets them.
+// A target without colours of its own (pixels: false) is skipped: its parent sets them. A target with variablesOf has colours that only its pixels cannot be compared.
 const idOf = target => target.variablesOf ?? target.nodeId
 const KIND_NAMES = { area: 'fill', line: 'stroke', content: 'text or icon' }
 
@@ -95,8 +95,9 @@ function targetReport (target, document, context) {
     .filter(({ axes }) => context.paints.light.has(caseKey({ ...context.scenario.defaults, ...axes })))
   const found = compared.flatMap(({ variant, axes }) => checkVariant(variant, axes, { ...context, target }))
   const reasons = { ...context.scenario.acceptedVariables, ...target.acceptedVariables }
+  const figmaOnly = { ...context.scenario.figmaOnlyVariables, ...target.figmaOnlyVariables }
   // A colour that Vuetify does not draw is accepted only by its own list, so that a wrong colour is not hidden by a reason about opacity.
-  const reasonOf = ({ place, variable, problem }) => (problem === 'opacity' ? reasons : context.scenario.figmaOnlyVariables)?.[`${place}: ${variable}`]
+  const reasonOf = ({ place, variable, problem }) => (problem === 'opacity' ? reasons : figmaOnly)[`${place}: ${variable}`]
   const findings = found.filter(finding => !reasonOf(finding))
   const accepted = [...new Set(found.filter(reasonOf).map(finding => `- ${finding.place}: ${finding.variable}. ${reasonOf(finding)}`))]
   const failed = new Set(findings.map(({ axes }) => JSON.stringify(axes)))
@@ -114,7 +115,7 @@ async function main (scenarioName) {
   const scenario = await loadScenario(scenarioName)
   const variables = loadVariables()
   const marker = await loadMarkerTheme()
-  const targets = scenario.figma.filter(target => idOf(target) && target.pixels !== false)
+  const targets = scenario.figma.filter(target => target.variablesOf || (target.nodeId && target.pixels !== false))
   const [paints, nodes] = await Promise.all([
     readVuetifyPaints(scenarioName, scenario, marker.themes),
     getNodes([...new Set(targets.map(idOf))]),

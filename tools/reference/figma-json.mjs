@@ -88,9 +88,10 @@ function describeFont ({ type, style }) {
   }
 }
 
+// A shape without a fill is a line, such as the wave of a progress bar, not an icon.
 // A boolean operation is drawn with its own fill, not with the fills of its children, so it comes before a vector.
 function describeText (root, container, { describePaints }) {
-  const path = ['TEXT', 'BOOLEAN_OPERATION', 'VECTOR'].map(type => findDrawnPath(root, node => node.type === type)).find(Boolean)
+  const path = ['TEXT', 'BOOLEAN_OPERATION', 'VECTOR'].map(type => findDrawnPath(root, node => node.type === type && describePaints(node.fills).length > 0)).find(Boolean)
   if (!path) return null
   const [text] = path
   const [left, top, , height] = boxInside(text, root)
